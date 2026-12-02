@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_marketing" model="ir.ui.view">
+        <field name="name">crm.lead.form.marketing</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_marketing_campaign" type="object" class="oe_stat_button" icon="fa-bullhorn" invisible="not marketing_campaign_id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Campaign</span>
+                    </div>
+                </button>
+                <button name="action_view_social_post" type="object" class="oe_stat_button" icon="fa-comments" invisible="not social_post_id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Social Post</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='extra']//field[@name='source_id']" position="after">
+                <field name="marketing_campaign_id" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+                <field name="social_platform_id"/>
+                <field name="social_account_id" domain="[('platform_id', '=?', social_platform_id), '|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+                <field name="social_post_id" domain="[('campaign_id', '=?', marketing_campaign_id), ('platform_id', '=?', social_platform_id), '|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+            </xpath>
+            <xpath expr="//page[@name='lead']//field[@name='source_id']" position="after">
+                <field name="marketing_campaign_id" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+                <field name="social_platform_id"/>
+                <field name="social_account_id" domain="[('platform_id', '=?', social_platform_id), '|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+                <field name="social_post_id" domain="[('campaign_id', '=?', marketing_campaign_id), ('platform_id', '=?', social_platform_id), '|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_list_leads_marketing" model="ir.ui.view">
+        <field name="name">crm.lead.list.leads.marketing</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+            <field name="source_id" position="after">
+                <field name="marketing_campaign_id" optional="hide"/>
+                <field name="social_platform_id" optional="hide"/>
+                <field name="social_post_id" optional="hide"/>
+                <field name="marketing_revenue" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_list_opportunities_marketing" model="ir.ui.view">
+        <field name="name">crm.lead.list.opportunities.marketing</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <field name="source_id" position="after">
+                <field name="marketing_campaign_id" optional="hide"/>
+                <field name="social_platform_id" optional="hide"/>
+                <field name="social_post_id" optional="hide"/>
+                <field name="marketing_revenue" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_search_leads_marketing" model="ir.ui.view">
+        <field name="name">crm.lead.search.leads.marketing</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="marketing_campaign_id"/>
+                <field name="social_platform_id"/>
+                <field name="social_post_id"/>
+                <filter string="Marketing Campaign" name="group_marketing_campaign" context="{'group_by': 'marketing_campaign_id'}"/>
+                <filter string="Social Platform" name="group_social_platform" context="{'group_by': 'social_platform_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_search_opportunities_marketing" model="ir.ui.view">
+        <field name="name">crm.lead.search.opportunities.marketing</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="marketing_campaign_id"/>
+                <field name="social_platform_id"/>
+                <field name="social_post_id"/>
+                <filter string="Marketing Campaign" name="group_marketing_campaign" context="{'group_by': 'marketing_campaign_id'}"/>
+                <filter string="Social Platform" name="group_social_platform" context="{'group_by': 'social_platform_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_marketing_lead_search" model="ir.ui.view">
+        <field name="name">crm.lead.marketing.analysis.search</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="marketing_campaign_id"/>
+                <field name="social_platform_id"/>
+                <field name="social_account_id"/>
+                <field name="social_post_id"/>
+                <field name="source_id" string="Lead Source"/>
+                <field name="company_id"/>
+                <field name="user_id"/>
+                <filter string="From a Campaign" name="from_campaign" domain="[('marketing_campaign_id', '!=', False)]"/>
+                <filter string="Leads" name="leads" domain="[('type', '=', 'lead')]"/>
+                <filter string="Opportunities" name="opportunities" domain="[('type', '=', 'opportunity')]"/>
+                <filter string="Won Opportunities" name="won" domain="[('won_status', '=', 'won')]"/>
+                <filter string="With Revenue" name="with_revenue" domain="[('marketing_revenue', '>', 0)]"/>
+                <separator/>
+                <filter string="Campaign" name="group_campaign" context="{'group_by': 'marketing_campaign_id'}"/>
+                <filter string="Platform" name="group_platform" context="{'group_by': 'social_platform_id'}"/>
+                <filter string="Social Post" name="group_post" context="{'group_by': 'social_post_id'}"/>
+                <filter string="Lead Source" name="group_source" context="{'group_by': 'source_id'}"/>
+                <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                <filter string="Won/Lost" name="group_won" context="{'group_by': 'won_status'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_marketing_lead_pivot" model="ir.ui.view">
+        <field name="name">crm.lead.marketing.pivot</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <pivot string="Lead / Revenue Analysis" sample="1">
+                <field name="marketing_campaign_id" type="row"/>
+                <field name="social_platform_id" type="row"/>
+                <field name="type" type="col"/>
+                <field name="won_status" type="col"/>
+                <field name="expected_revenue" type="measure"/>
+                <field name="marketing_revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_marketing_lead_graph" model="ir.ui.view">
+        <field name="name">crm.lead.marketing.graph</field>
+        <field name="model">crm.lead</field>
+        <field name="arch" type="xml">
+            <graph string="Lead / Revenue Analysis" type="bar" sample="1">
+                <field name="marketing_campaign_id"/>
+                <field name="marketing_revenue" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_lead_revenue_analysis" model="ir.actions.act_window">
+        <field name="name">Lead / Revenue Analysis</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="view_marketing_lead_search"/>
+        <field name="context">{'search_default_from_campaign': 1, 'search_default_group_campaign': 1}</field>
+    </record>
+    <record id="action_lead_revenue_analysis_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_marketing_lead_pivot"/>
+        <field name="act_window_id" ref="action_lead_revenue_analysis"/>
+    </record>
+    <record id="action_lead_revenue_analysis_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_marketing_lead_graph"/>
+        <field name="act_window_id" ref="action_lead_revenue_analysis"/>
+    </record>
+    <record id="action_lead_revenue_analysis_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="act_window_id" ref="action_lead_revenue_analysis"/>
+    </record>
+    <record id="action_lead_revenue_analysis_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="4"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="crm.crm_lead_view_form"/>
+        <field name="act_window_id" ref="action_lead_revenue_analysis"/>
+    </record>
+</odoo>

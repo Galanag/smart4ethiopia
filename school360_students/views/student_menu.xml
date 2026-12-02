@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_school360_students_root"
+                  name="Students"
+                  web_icon="school360_students,static/description/icon.png"
+                  sequence="2"/>
+
+        <menuitem id="menu_school360_students"
+                  name="Dashboard"
+                  parent="menu_school360_students_root"
+                  action="action_student_dashboard"
+                  sequence="10"/>
+
+        <menuitem id="menu_student_student"
+                  name="Students"
+                  parent="menu_school360_students_root"
+                  action="action_student_student"
+                  sequence="20"/>
+
+        <menuitem id="menu_student_enrollment"
+                  name="Enrollments"
+                  parent="menu_school360_students_root"
+                  action="action_student_enrollment"
+                  sequence="30"/>
+
+    </data>
+</odoo>

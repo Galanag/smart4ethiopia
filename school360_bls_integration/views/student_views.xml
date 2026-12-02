@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_student_student_form_bls_integration" model="ir.ui.view">
+        <field name="name">student.student.form.bls.integration</field>
+        <field name="model">student.student</field>
+        <field name="inherit_id" ref="school360_students.view_student_student_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_bls_documents" type="object" class="oe_stat_button" icon="fa-folder-open">
+                        <field name="bls_document_count" widget="statinfo" string="Documents"/>
+                    </button>
+                    <button name="action_view_bls_events" type="object" class="oe_stat_button" icon="fa-calendar">
+                        <field name="bls_event_count" widget="statinfo" string="Events"/>
+                    </button>
+                    <button name="action_view_bls_trips" type="object" class="oe_stat_button" icon="fa-plane">
+                        <field name="bls_travel_count" widget="statinfo" string="Trips"/>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="BLS Operations">
+                    <group>
+                        <group>
+                            <field name="bls_folder_id"/>
+                            <field name="referral_id"/>
+                            <field name="marketing_campaign_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

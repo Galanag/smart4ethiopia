@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_social_post_kanban" model="ir.ui.view">
+        <field name="name">bls.social.post.kanban</field>
+        <field name="model">bls.social.post</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column" sample="1">
+                <field name="state"/>
+                <progressbar field="activity_state" colors='{"planned": "success", "today": "warning", "overdue": "danger"}'/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="company_id"/>
+                        <field name="platform_id"/>
+                        <field name="campaign_id"/>
+                        <field name="planned_date"/>
+                        <field name="user_id" widget="many2one_avatar_user"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_social_post_list" model="ir.ui.view">
+        <field name="name">bls.social.post.list</field>
+        <field name="model">bls.social.post</field>
+        <field name="arch" type="xml">
+            <list string="Social Posts" sample="1">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="campaign_id"/>
+                <field name="platform_id"/>
+                <field name="content_type_id"/>
+                <field name="planned_date"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="approval_status" optional="hide"/>
+                <field name="publication_status" optional="hide"/>
+                <field name="state" widget="badge"
+                    decoration-info="state == 'draft'"
+                    decoration-warning="state == 'to_approve'"
+                    decoration-success="state in ('approved', 'published')"
+                    decoration-primary="state == 'scheduled'"
+                    decoration-danger="state in ('rejected', 'cancelled')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_social_post_form" model="ir.ui.view">
+        <field name="name">bls.social.post.form</field>
+        <field name="model">bls.social.post</field>
+        <field name="arch" type="xml">
+            <form string="Social Post">
+                <header>
+                    <button name="action_submit" type="object" string="Submit for Approval" invisible="state not in ('draft', 'rejected')" class="oe_highlight"/>
+                    <button name="action_approve" type="object" string="Approve" invisible="state != 'to_approve'" class="oe_highlight" groups="bls_social_marketing.group_social_marketing_manager"/>
+                    <button name="action_open_reject_wizard" type="object" string="Reject" invisible="state != 'to_approve'" groups="bls_social_marketing.group_social_marketing_manager"/>
+                    <button name="action_schedule" type="object" string="Schedule" invisible="state != 'approved'" class="oe_highlight"/>
+                    <button name="action_mark_published" type="object" string="Mark as Published" invisible="state not in ('approved', 'scheduled')" class="oe_highlight"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('published', 'cancelled')" confirm="Cancel this social post?"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state not in ('rejected', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approved,scheduled,published" options="{'clickable': '0'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_campaign" type="object" class="oe_stat_button" icon="fa-bullhorn" invisible="not campaign_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Campaign</span>
+                            </div>
+                        </button>
+                        <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-filter">
+                            <field name="lead_count" widget="statinfo" string="CRM Leads"/>
+                        </button>
+                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="document_count" widget="statinfo" string="Documents"/>
+                        </button>
+                        <button name="action_view_external_documents" type="object" class="oe_stat_button" icon="fa-folder-open" invisible="not has_external_documents">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Document Management</span>
+                            </div>
+                        </button>
+                    </div>
+                    <field name="has_external_documents" invisible="1"/>
+                    <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger" invisible="state != 'rejected'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="state != 'cancelled'"/>
+                    <widget name="web_ribbon" title="Published" bg_color="text-bg-success" invisible="state != 'published'"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Post title" readonly="state == 'published'"/></h1>
+                        <h2><field name="reference" readonly="1"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id" readonly="state == 'published'"/>
+                            <field name="campaign_id" domain="[('company_id', '=', company_id)]" readonly="state == 'published'"/>
+                            <field name="platform_id" readonly="state == 'published'"/>
+                            <field name="account_id" domain="[('company_id', '=', company_id), ('platform_id', '=?', platform_id)]" readonly="state == 'published'"/>
+                            <field name="content_type_id" readonly="state == 'published'"/>
+                        </group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="planned_date" readonly="state == 'published'"/>
+                            <field name="planned_time" widget="float_time" readonly="state == 'published'"/>
+                            <field name="planned_datetime" readonly="1"/>
+                            <field name="actual_publish_date"/>
+                            <field name="external_url" widget="url"/>
+                            <field name="approval_status"/>
+                            <field name="publication_status"/>
+                        </group>
+                    </group>
+                    <group invisible="not reject_reason">
+                        <field name="reject_reason"/>
+                    </group>
+                    <notebook>
+                        <page string="Caption" name="caption">
+                            <field name="caption" placeholder="Write the post" readonly="state == 'published'"/>
+                        </page>
+                        <page string="Media" name="media">
+                            <field name="media_attachment_ids" widget="many2many_binary" readonly="state == 'published'"/>
+                        </page>
+                        <page string="Engagement" name="engagement">
+                            <div class="alert alert-info" role="status">
+                                Enter metrics manually. This version does not synchronize engagement from social platforms.
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="reach"/>
+                                    <field name="impressions"/>
+                                    <field name="clicks"/>
+                                    <field name="followers_gained"/>
+                                </group>
+                                <group>
+                                    <field name="likes"/>
+                                    <field name="comments"/>
+                                    <field name="shares"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Documents" name="documents">
+                            <field name="document_ids" context="{'default_company_id': company_id, 'default_campaign_id': campaign_id}">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="filename"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_social_post_calendar" model="ir.ui.view">
+        <field name="name">bls.social.post.calendar</field>
+        <field name="model">bls.social.post</field>
+        <field name="arch" type="xml">
+            <calendar string="Marketing Calendar" date_start="planned_datetime" color="platform_id" mode="month" event_open_popup="true" quick_create="0">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="platform_id" filters="1"/>
+                <field name="campaign_id"/>
+                <field name="user_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_social_post_search" model="ir.ui.view">
+        <field name="name">bls.social.post.search</field>
+        <field name="model">bls.social.post</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="company_id"/>
+                <field name="platform_id"/>
+                <field name="campaign_id"/>
+                <field name="user_id"/>
+                <field name="content_type_id"/>
+                <filter string="My Posts" name="my_posts" domain="[('user_id', '=', uid)]"/>
+                <filter string="Draft Posts" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="For Approval" name="to_approve" domain="[('state', '=', 'to_approve')]"/>
+                <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Scheduled" name="scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter string="Published" name="published" domain="[('state', '=', 'published')]"/>
+                <filter string="Planned" name="planned" domain="[('planned_date', '!=', False), ('state', 'not in', ('published', 'cancelled'))]"/>
+                <separator/>
+                <filter string="Planned Publish Date" name="filter_planned_date" date="planned_date"/>
+                <filter string="Actual Publish Date" name="filter_actual_date" date="actual_publish_date"/>
+                <separator/>
+                <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                <filter string="Platform" name="group_platform" context="{'group_by': 'platform_id'}"/>
+                <filter string="Campaign" name="group_campaign" context="{'group_by': 'campaign_id'}"/>
+                <filter string="Responsible User" name="group_user" context="{'group_by': 'user_id'}"/>
+                <filter string="Content Type" name="group_content_type" context="{'group_by': 'content_type_id'}"/>
+                <filter string="Approval Status" name="group_approval" context="{'group_by': 'approval_status'}"/>
+                <filter string="Publication Status" name="group_publication" context="{'group_by': 'publication_status'}"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_social_post_pivot" model="ir.ui.view">
+        <field name="name">bls.social.post.pivot</field>
+        <field name="model">bls.social.post</field>
+        <field name="arch" type="xml">
+            <pivot string="Post Analysis" sample="1">
+                <field name="company_id" type="row"/>
+                <field name="platform_id" type="row"/>
+                <field name="publication_status" type="col"/>
+                <field name="reach" type="measure"/>
+                <field name="impressions" type="measure"/>
+                <field name="clicks" type="measure"/>
+                <field name="likes" type="measure"/>
+                <field name="comments" type="measure"/>
+                <field name="shares" type="measure"/>
+                <field name="followers_gained" type="measure"/>
+                <field name="lead_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_social_post_graph" model="ir.ui.view">
+        <field name="name">bls.social.post.graph</field>
+        <field name="model">bls.social.post</field>
+        <field name="arch" type="xml">
+            <graph string="Post Analysis" type="bar" sample="1">
+                <field name="platform_id"/>
+                <field name="company_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_social_post" model="ir.actions.act_window">
+        <field name="name">Social Posts</field>
+        <field name="res_model">bls.social.post</field>
+        <field name="view_mode">kanban,list,form,calendar,pivot,graph</field>
+    </record>
+
+    <record id="action_content_plan" model="ir.actions.act_window">
+        <field name="name">Content Plan</field>
+        <field name="res_model">bls.social.post</field>
+        <field name="view_mode">list,kanban,form,calendar</field>
+        <field name="domain">[('state', 'not in', ('published', 'cancelled'))]</field>
+        <field name="context">{'search_default_planned': 1}</field>
+    </record>
+
+    <record id="action_marketing_calendar" model="ir.actions.act_window">
+        <field name="name">Marketing Calendar</field>
+        <field name="res_model">bls.social.post</field>
+        <field name="view_mode">calendar,kanban,list,form</field>
+        <field name="context">{'search_default_planned': 1}</field>
+    </record>
+
+    <record id="action_post_analysis" model="ir.actions.act_window">
+        <field name="name">Post Analysis</field>
+        <field name="res_model">bls.social.post</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="view_social_post_search"/>
+        <field name="context">{'search_default_group_company': 1, 'search_default_group_platform': 1}</field>
+    </record>
+    <record id="action_post_analysis_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_social_post_pivot"/>
+        <field name="act_window_id" ref="action_post_analysis"/>
+    </record>
+    <record id="action_post_analysis_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_social_post_graph"/>
+        <field name="act_window_id" ref="action_post_analysis"/>
+    </record>
+</odoo>

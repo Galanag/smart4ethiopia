@@ -1,0 +1,36 @@
+{
+    "name": "School360 - BLS Integration",
+    "version": "19.0.1.0.0",
+    "category": "Education",
+    "summary": "Unified bridge between School360 and BLS operations modules",
+    "description": "Integrates School360 education workflows with BLS document, property, referral, social marketing, and travel/event modules.",
+    "author": "Beltech Solutions",
+    "license": "LGPL-3",
+    "depends": [
+        "school360_base", "school360_academic", "school360_students",
+        "school360_admission", "school360_attendance", "school360_exams",
+        "school360_fees", "school360_library", "school360_portal", "school360_dashboard",
+        "bls_document_management", "bls_property_management",
+        "bls_referral_management", "bls_social_marketing", "bls_travel_event_management",
+        "mail", "crm", "sale_management", "account", "calendar", "project", "hr",
+    ],
+    "data": [
+        "security/security_groups.xml",
+        "security/ir.model.access.csv",
+        "views/student_views.xml",
+        "views/admission_views.xml",
+        "views/fees_views.xml",
+        "views/academic_views.xml",
+        "views/bls_views.xml",
+        "views/menu_views.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "school360_bls_integration/static/src/dashboard/dashboard_patch.js",
+            "school360_bls_integration/static/src/dashboard/dashboard_patch.xml",
+        ],
+    },
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}

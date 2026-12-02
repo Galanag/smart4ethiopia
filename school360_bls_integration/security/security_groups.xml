@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="school360_base.group_school_administrator" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('bls_document_management.group_document_admin')),
+                (4, ref('bls_property_management.group_property_administrator')),
+                (4, ref('bls_referral_management.group_referral_admin')),
+                (4, ref('bls_social_marketing.group_social_marketing_administrator')),
+                (4, ref('bls_travel_event_management.group_travel_event_admin'))
+            ]"/>
+        </record>
+
+        <record id="school360_base.group_school_principal" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('bls_document_management.group_document_manager')),
+                (4, ref('bls_property_management.group_property_manager')),
+                (4, ref('bls_referral_management.group_referral_manager')),
+                (4, ref('bls_social_marketing.group_social_marketing_manager')),
+                (4, ref('bls_travel_event_management.group_travel_event_manager'))
+            ]"/>
+        </record>
+
+        <record id="school360_base.group_school_finance_officer" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('bls_referral_management.group_referral_manager')),
+                (4, ref('bls_property_management.group_property_user')),
+                (4, ref('bls_document_management.group_document_user'))
+            ]"/>
+        </record>
+
+        <record id="school360_base.group_school_teacher" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('bls_document_management.group_document_user')),
+                (4, ref('bls_property_management.group_property_user')),
+                (4, ref('bls_travel_event_management.group_travel_event_user'))
+            ]"/>
+        </record>
+
+        <record id="school360_base.group_school_hr_officer" model="res.groups">
+            <field name="implied_ids" eval="[
+                (4, ref('bls_document_management.group_document_user')),
+                (4, ref('bls_property_management.group_property_user')),
+                (4, ref('bls_travel_event_management.group_travel_event_user'))
+            ]"/>
+        </record>
+    </data>
+</odoo>

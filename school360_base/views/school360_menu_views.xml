@@ -1,0 +1,19 @@
+<odoo>
+    <data>
+        <!-- Root Menu -->
+        <menuitem name="School Main" id="school360_menu_root"
+         web_icon="school360_students,static/description/icon.png"
+        />
+
+        <!-- Submenus -->
+        <menuitem name="Configuration" id="school360_menu_configuration" parent="school360_menu_root"/>
+
+        <!-- Academic Year Action -->
+        <menuitem id="menu_academic_year_config" name="Academic Year" parent="school360_menu_configuration"
+                  action="action_school360_academic_year" sequence="1" groups="school360_base.group_school_principal,school360_base.group_school_administrator"/>
+
+        <!-- Settings Action -->
+        <menuitem name="Settings" id="res_config_setting_inherit" parent="school360_menu_configuration"
+                  action="school360_res_config_settings"/>
+    </data>
+</odoo>

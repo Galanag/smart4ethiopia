@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bls_event_schedule_list" model="ir.ui.view">
+        <field name="name">bls.event.schedule.list</field>
+        <field name="model">bls.event.schedule</field>
+        <field name="arch" type="xml">
+            <list default_order="date,sequence">
+                <field name="sequence" widget="handle"/>
+                <field name="event_id"/>
+                <field name="date"/>
+                <field name="start_time" widget="float_time"/>
+                <field name="end_time" widget="float_time"/>
+                <field name="activity"/>
+                <field name="location"/>
+                <field name="responsible_id"/>
+                <field name="calendar_event_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bls_event_schedule_form" model="ir.ui.view">
+        <field name="name">bls.event.schedule.form</field>
+        <field name="model">bls.event.schedule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_calendar_event" string="Create Calendar Event"
+                            type="object" class="btn-primary" invisible="calendar_event_id"/>
+                    <button name="action_open_calendar_event" string="Open Calendar Event"
+                            type="object" invisible="not calendar_event_id"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="event_id"/>
+                            <field name="date"/>
+                            <field name="sequence"/>
+                            <field name="responsible_id"/>
+                        </group>
+                        <group>
+                            <field name="start_time" widget="float_time"/>
+                            <field name="end_time" widget="float_time"/>
+                            <field name="location"/>
+                        </group>
+                    </group>
+                    <field name="activity"/>
+                    <field name="notes"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bls_event_schedule_calendar" model="ir.ui.view">
+        <field name="name">bls.event.schedule.calendar</field>
+        <field name="model">bls.event.schedule</field>
+        <field name="arch" type="xml">
+            <calendar string="Event Schedule" date_start="date" color="responsible_id">
+                <field name="activity"/>
+                <field name="event_id"/>
+                <field name="responsible_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_bls_event_schedule_search" model="ir.ui.view">
+        <field name="name">bls.event.schedule.search</field>
+        <field name="model">bls.event.schedule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="event_id"/>
+                <field name="activity"/>
+                <field name="responsible_id"/>
+                <filter name="today" string="Today" domain="[('date', '=', context_today())]"/>
+                <filter name="upcoming" string="Upcoming" domain="[('date', '>=', context_today())]"/>
+                <group>
+                    <filter name="group_event" string="Event" context="{'group_by': 'event_id'}"/>
+                    <filter name="group_responsible" string="Responsible" context="{'group_by': 'responsible_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bls_event_schedule" model="ir.actions.act_window">
+        <field name="name">Event Schedules</field>
+        <field name="res_model">bls.event.schedule</field>
+        <field name="view_mode">list,calendar,form</field>
+        <field name="search_view_id" ref="view_bls_event_schedule_search"/>
+    </record>
+</odoo>

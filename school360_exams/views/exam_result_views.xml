@@ -1,0 +1,79 @@
+<odoo>
+    <record id="view_result_tree" model="ir.ui.view">
+        <field name="name">exam.result.tree</field>
+        <field name="model">exam.result</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="student_id"/>
+                <field name="exam_id"/>
+                <field name="marks_obtained"/>
+                <field name="max_marks"/>
+                <field name="grade"/>
+                <field name="remarks"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_result_form" model="ir.ui.view">
+        <field name="name">exam.result.form</field>
+        <field name="model">exam.result</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="student_id"/>
+                            <field name="exam_id"/>
+                            <field name="marks_obtained"/>
+                            <field name="max_marks"/>
+                        </group>
+                        <group>
+                            <field name="grade" readonly="1"/>
+                            <field name="subject_id" readonly="1"/>
+                            <field name="academic_year_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="remarks" placeholder="Remarks..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_result_search" model="ir.ui.view">
+        <field name="name">exam.result.search</field>
+        <field name="model">exam.result</field>
+        <field name="arch" type="xml">
+            <search string="Exam Results">
+                <field name="student_id"/>
+                <field name="exam_id"/>
+                <field name="subject_id"/>
+                <field name="grade_id"/>
+                <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Exam" name="group_exam" context="{'group_by': 'exam_id'}"/>
+                    <filter string="Student" name="group_student" context="{'group_by': 'student_id'}"/>
+                    <filter string="Subject" name="group_subject" context="{'group_by': 'subject_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_exam_result" model="ir.actions.act_window">
+        <field name="name">Results</field>
+        <field name="res_model">exam.result</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_result_search"/>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a New Exam Result!
+            </p>
+        </field>
+    </record>
+</odoo>

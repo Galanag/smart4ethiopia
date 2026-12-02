@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bls_property_form" model="ir.ui.view">
+        <field name="name">bls.property.form</field>
+        <field name="model">bls.property</field>
+        <field name="arch" type="xml">
+            <form string="Property">
+                <header>
+                    <field name="status_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_crm_opportunities" type="object" class="oe_stat_button" icon="fa-star">
+                            <field name="crm_opportunity_count" widget="statinfo" string="Opportunities"/>
+                        </button>
+                        <button name="action_view_quotations" type="object" class="oe_stat_button" icon="fa-usd">
+                            <field name="quotation_count" widget="statinfo" string="Quotations"/>
+                        </button>
+                        <button name="action_view_maintenance" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="maintenance_count" widget="statinfo" string="Maintenance"/>
+                        </button>
+                        <button name="action_view_requirements" type="object" class="oe_stat_button" icon="fa-list-alt">
+                            <field name="requirement_count" widget="statinfo" string="Requirements"/>
+                        </button>
+                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="document_count" widget="statinfo" string="Documents"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="reference" readonly="True"/>
+                        </h1>
+                        <h2>
+                            <field name="name" placeholder="Property Name"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="property_type_id"/>
+                            <field name="purpose"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="agent_id"/>
+                            <field name="active" invisible="True"/>
+                        </group>
+                        <group>
+                            <field name="sale_price" invisible="purpose == 'rent'"/>
+                            <field name="rental_price" invisible="purpose == 'sale'"/>
+                            <field name="area"/>
+                            <field name="bedrooms"/>
+                            <field name="bathrooms"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Location">
+                            <group>
+                                <field name="location"/>
+                                <field name="address"/>
+                            </group>
+                        </page>
+                        <page string="Parties">
+                            <group>
+                                <field name="owner_id"/>
+                                <field name="tenant_id" invisible="purpose == 'sale'"/>
+                            </group>
+                        </page>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bls_property_tree" model="ir.ui.view">
+        <field name="name">bls.property.tree</field>
+        <field name="model">bls.property</field>
+        <field name="arch" type="xml">
+            <list string="Properties">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="property_type_id"/>
+                <field name="purpose"/>
+                <field name="location"/>
+                <field name="status_id"/>
+                <field name="sale_price" optional="show"/>
+                <field name="rental_price" optional="show"/>
+                <field name="agent_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bls_property_search" model="ir.ui.view">
+        <field name="name">bls.property.search</field>
+        <field name="model">bls.property</field>
+        <field name="arch" type="xml">
+            <search string="Property">
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="location"/>
+                <field name="property_type_id"/>
+                <field name="owner_id"/>
+                <field name="agent_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter string="Available" name="available" domain="[('status_id.code','=','available')]"/>
+                <filter string="For Sale" name="for_sale" domain="[('purpose','=','sale')]"/>
+                <filter string="For Rent" name="for_rent" domain="[('purpose','=','rent')]"/>
+                <filter string="Sold" name="sold" domain="[('status_id.code','=','sold')]"/>
+                <filter string="Rented" name="rented" domain="[('status_id.code','=','rented')]"/>
+                <filter string="Managed" name="managed" domain="[('purpose','=','managed')]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+                <group>
+                    <filter string="Property Type" name="group_by_type" context="{'group_by':'property_type_id'}"/>
+                    <filter string="Status" name="group_by_status" context="{'group_by':'status_id'}"/>
+                    <filter string="Location" name="group_by_location" context="{'group_by':'location'}"/>
+                    <filter string="Agent" name="group_by_agent" context="{'group_by':'agent_id'}"/>
+                    <filter string="Owner" name="group_by_owner" context="{'group_by':'owner_id'}"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by':'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_bls_property_pivot" model="ir.ui.view">
+        <field name="name">bls.property.pivot</field>
+        <field name="model">bls.property</field>
+        <field name="arch" type="xml">
+            <pivot string="Properties Analysis" sample="1">
+                <field name="property_type_id" type="row"/>
+                <field name="status_id" type="col"/>
+                <field name="sale_price" type="measure"/>
+                <field name="rental_price" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_bls_property_graph" model="ir.ui.view">
+        <field name="name">bls.property.graph</field>
+        <field name="model">bls.property</field>
+        <field name="arch" type="xml">
+            <graph string="Properties Analysis" sample="1">
+                <field name="property_type_id"/>
+                <field name="status_id"/>
+                <field name="sale_price" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_bls_property_kanban" model="ir.ui.view">
+        <field name="name">bls.property.kanban</field>
+        <field name="model">bls.property</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status_id" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="status_id"/>
+                <field name="purpose"/>
+                <field name="sale_price"/>
+                <field name="rental_price"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold fs-5"/>
+                        <div><field name="property_type_id"/></div>
+                        <div t-if="record.purpose.raw_value == 'sale'">Price: <field name="sale_price"/></div>
+                        <div t-if="record.purpose.raw_value == 'rent'">Rent: <field name="rental_price"/></div>
+                        <footer class="pt-1 mt-auto">
+                            <div class="d-flex mt-auto">
+                                <field name="purpose" widget="label_selection" class="me-2"/>
+                            </div>
+                            <field name="agent_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_bls_property" model="ir.actions.act_window">
+        <field name="name">Properties</field>
+        <field name="res_model">bls.property</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="search_view_id" ref="view_bls_property_search"/>
+        <field name="context">{'search_default_available': 1}</field>
+    </record>
+</odoo>
+

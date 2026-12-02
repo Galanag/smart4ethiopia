@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_social_platform_list" model="ir.ui.view">
+        <field name="name">bls.social.platform.list</field>
+        <field name="model">bls.social.platform</field>
+        <field name="arch" type="xml">
+            <list string="Social Platforms" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="medium_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_social_platform_form" model="ir.ui.view">
+        <field name="name">bls.social.platform.form</field>
+        <field name="model">bls.social.platform</field>
+        <field name="arch" type="xml">
+            <form string="Social Platform">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Platform name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="medium_id"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_social_platform_search" model="ir.ui.view">
+        <field name="name">bls.social.platform.search</field>
+        <field name="model">bls.social.platform</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_social_platform" model="ir.actions.act_window">
+        <field name="name">Social Platforms</field>
+        <field name="res_model">bls.social.platform</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

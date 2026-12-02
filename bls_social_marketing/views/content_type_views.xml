@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_content_type_list" model="ir.ui.view">
+        <field name="name">bls.social.content.type.list</field>
+        <field name="model">bls.social.content.type</field>
+        <field name="arch" type="xml">
+            <list string="Content Types" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_content_type_form" model="ir.ui.view">
+        <field name="name">bls.social.content.type.form</field>
+        <field name="model">bls.social.content.type</field>
+        <field name="arch" type="xml">
+            <form string="Content Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_content_type_search" model="ir.ui.view">
+        <field name="name">bls.social.content.type.search</field>
+        <field name="model">bls.social.content.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_content_type" model="ir.actions.act_window">
+        <field name="name">Content Types</field>
+        <field name="res_model">bls.social.content.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

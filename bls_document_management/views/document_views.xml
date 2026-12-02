@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Search View -->
+    <record id="view_bls_document_search" model="ir.ui.view">
+        <field name="name">bls.document.search</field>
+        <field name="model">bls.document</field>
+        <field name="arch" type="xml">
+            <search string="Search Documents">
+                <field name="name"/>
+                <field name="folder_id"/>
+                <field name="document_type_id"/>
+                <field name="tag_ids"/>
+                <field name="owner_id"/>
+                <field name="responsible_id"/>
+                <field name="related_record"/>
+                
+                <filter string="My Documents" name="my_documents" domain="[('owner_id', '=', uid)]"/>
+                <filter string="Expiring Soon" name="expiring_soon" domain="[('expiry_date', '!=', False), ('expiry_date', '&lt;=', (context_today() + datetime.timedelta(days=30)).strftime('%Y-%m-%d')), ('status', 'not in', ('expired', 'archived'))]"/>
+                <filter string="Expired" name="expired" domain="[('status', '=', 'expired')]"/>
+                <filter string="Archived" name="archived" domain="[('status', '=', 'archived')]"/>
+                
+                <separator/>
+                <group name="group_by">
+                    <filter string="Workspace/Folder" name="group_by_folder" context="{'group_by': 'folder_id'}"/>
+                    <filter string="Document Type" name="group_by_type" context="{'group_by': 'document_type_id'}"/>
+                    <filter string="Tags" name="group_by_tags" context="{'group_by': 'tag_ids'}"/>
+                    <filter string="Status" name="group_by_status" context="{'group_by': 'status'}"/>
+                    <filter string="Owner" name="group_by_owner" context="{'group_by': 'owner_id'}"/>
+                    <filter string="Responsible User" name="group_by_responsible" context="{'group_by': 'responsible_id'}"/>
+                    <filter string="Expiry Date" name="group_by_expiry" context="{'group_by': 'expiry_date:month'}"/>
+                    <filter string="Related Model" name="group_by_model" context="{'group_by': 'res_model_id'}"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+                <searchpanel>
+                    <field name="folder_id" enable_counters="1" icon="fa-folder"/>
+                    <field name="document_type_id" enable_counters="1" select="multi" icon="fa-file-text-o"/>
+                    <field name="tag_ids" select="multi" icon="fa-tag"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_bls_document_tree" model="ir.ui.view">
+        <field name="name">bls.document.tree</field>
+        <field name="model">bls.document</field>
+        <field name="arch" type="xml">
+            <list string="Documents" sample="1">
+                <field name="name" string="Document"/>
+                <field name="folder_id" string="Workspace"/>
+                <field name="tag_ids" widget="many2many_tags" string="Tags" optional="show"/>
+                <field name="owner_id" string="Owner" widget="many2one_avatar"/>
+                <field name="related_record" string="Related Record"/>
+                <field name="document_type_id" string="Type" optional="show"/>
+                <field name="file_size" string="Size" widget="integer"/>
+                <field name="write_date" string="Created on" widget="datetime" optional="show"/>
+                <field name="status" widget="badge" decoration-info="status == 'draft'" decoration-success="status == 'active'" decoration-primary="status == 'approved'" decoration-warning="status == 'archived'" decoration-danger="status == 'expired'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Kanban View -->
+    <record id="view_bls_document_kanban" model="ir.ui.view">
+        <field name="name">bls.document.kanban</field>
+        <field name="model">bls.document</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile o_kanban_dashboard" sample="1">
+                <field name="name"/>
+                <field name="folder_id"/>
+                <field name="document_type_id"/>
+                <field name="owner_id"/>
+                <field name="status"/>
+                <field name="attachment_id"/>
+                <field name="mimetype"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click d-flex flex-column" style="min-height: 120px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                            
+                            <!-- Header / Preview area (imitating enterprise docs view) -->
+                            <div class="d-flex justify-content-center align-items-center bg-200" style="height: 100px; border-bottom: 1px solid #dee2e6; overflow: hidden;">
+                                <!-- Mimetype Icon logic -->
+                                <t t-if="record.mimetype.raw_value and record.mimetype.raw_value.indexOf('pdf') != -1">
+                                    <i class="fa fa-file-pdf-o fa-3x text-danger" role="img" aria-label="PDF"/>
+                                </t>
+                                <t t-elif="record.mimetype.raw_value and record.mimetype.raw_value.indexOf('image') != -1">
+                                    <i class="fa fa-file-image-o fa-3x text-info" role="img" aria-label="Image"/>
+                                </t>
+                                <t t-elif="record.mimetype.raw_value and record.mimetype.raw_value.indexOf('spreadsheet') != -1">
+                                    <i class="fa fa-file-excel-o fa-3x text-success" role="img" aria-label="Excel"/>
+                                </t>
+                                <t t-elif="record.mimetype.raw_value and record.mimetype.raw_value.indexOf('word') != -1">
+                                    <i class="fa fa-file-word-o fa-3x text-primary" role="img" aria-label="Word"/>
+                                </t>
+                                <t t-else="">
+                                    <i class="fa fa-file-text-o fa-3x text-muted" role="img" aria-label="Document"/>
+                                </t>
+                            </div>
+                            
+                            <!-- Card Body -->
+                            <div class="oe_kanban_details p-2 flex-grow-1">
+                                <div class="o_kanban_record_title fw-bold text-truncate" title="Document Name">
+                                    <field name="name"/>
+                                </div>
+                                <div class="text-muted text-truncate mb-1" style="font-size: 0.85em;">
+                                    <i class="fa fa-folder-o me-1"/> <field name="folder_id"/> 
+                                </div>
+                                <div class="o_kanban_tags_section mb-2">
+                                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                </div>
+                            </div>
+                            
+                            <!-- Card Footer -->
+                            <div class="o_kanban_record_bottom p-2 bg-light border-top d-flex justify-content-between align-items-center">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="status" widget="badge" decoration-info="status == 'draft'" decoration-success="status == 'active'" decoration-primary="status == 'approved'" decoration-warning="status == 'archived'" decoration-danger="status == 'expired'"/>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="owner_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_bls_document_form" model="ir.ui.view">
+        <field name="name">bls.document.form</field>
+        <field name="model">bls.document</field>
+        <field name="arch" type="xml">
+            <form string="Document">
+                <header>
+                    <button name="action_set_active" string="Activate" type="object" class="oe_highlight" invisible="status != 'draft'"/>
+                    <button name="action_set_approved" string="Approve" type="object" class="oe_highlight" invisible="status != 'active'"/>
+                    <button name="action_set_archived" string="Archive" type="object" invisible="status in ('archived', 'draft')"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,active,approved,archived,expired"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active == True"/>
+                    <field name="active" invisible="1"/>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Document Name" required="1"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group>
+                            <field name="file_name" invisible="1"/>
+                            <field name="file_data" filename="file_name"/>
+                        </group>
+                        <group>
+                            <field name="folder_id" string="Workspace"/>
+                            <field name="document_type_id"/>
+                            <field name="tag_ids" widget="many2many_tags" placeholder="Tags"/>
+                        </group>
+                    </group>
+                    
+                    <group string="SECURITY">
+                        <group>
+                            <field name="access_type" widget="radio"/>
+                            <field name="access_user_ids" widget="many2many_tags" invisible="access_type != 'specific'"/>
+                        </group>
+                        <group>
+                            <field name="owner_id" string="Owner"/>
+                            <field name="responsible_id" string="Responsible"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="related_record" string="Related Record"/>
+                            <field name="auto_delete"/>
+                        </group>
+                    </group>
+
+                    <group string="DATES">
+                        <group>
+                            <field name="issue_date"/>
+                            <field name="expiry_date"/>
+                        </group>
+                        <group>
+                            <field name="reminder_days"/>
+                        </group>
+                    </group>
+
+                    <group string="DESCRIPTION">
+                        <field name="description" placeholder="Your file description..." nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_bls_document_my" model="ir.actions.act_window">
+        <field name="name">My Documents</field>
+        <field name="res_model">bls.document</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_my_documents': 1}</field>
+    </record>
+    
+    <record id="action_bls_document_company" model="ir.actions.act_window">
+        <field name="name">Company Documents</field>
+        <field name="res_model">bls.document</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_group_by_folder': 1}</field>
+    </record>
+
+    <record id="action_bls_document_all" model="ir.actions.act_window">
+        <field name="name">All Documents</field>
+        <field name="res_model">bls.document</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+    
+    <record id="action_bls_document_expiring" model="ir.actions.act_window">
+        <field name="name">Expiring Documents</field>
+        <field name="res_model">bls.document</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_expiring_soon': 1}</field>
+    </record>
+
+    <record id="action_bls_document_archived" model="ir.actions.act_window">
+        <field name="name">Archived Documents</field>
+        <field name="res_model">bls.document</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_archived': 1}</field>
+    </record>
+</odoo>

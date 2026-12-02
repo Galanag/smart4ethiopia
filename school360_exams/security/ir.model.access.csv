@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_exam_admin,access.exam.admin,model_exam_exam,school360_base.group_school_administrator,1,1,1,1
+access_exam_principal,access.exam.principal,model_exam_exam,school360_base.group_school_principal,1,1,1,0
+access_exam_teacher,access.exam.teacher,model_exam_exam,school360_base.group_school_teacher,1,0,0,0
+access_result_admin,access.result.admin,model_exam_result,school360_base.group_school_administrator,1,1,1,1
+access_result_principal,access.result.principal,model_exam_result,school360_base.group_school_principal,1,1,1,0
+access_result_teacher,access.result.teacher,model_exam_result,school360_base.group_school_teacher,1,1,1,0
+access_result_parent,access.result.parent,model_exam_result,school360_base.group_school_parent,1,0,0,0

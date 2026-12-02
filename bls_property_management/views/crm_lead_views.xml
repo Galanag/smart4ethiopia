@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_property_form" model="ir.ui.view">
+        <field name="name">crm.lead.property.form.inherit</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                    <field name="document_count" widget="statinfo" string="Documents"/>
+                </button>
+                <button name="action_view_requirement" type="object" class="oe_stat_button" icon="fa-list-alt">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Requirement</span>
+                    </div>
+                </button>
+                <button name="action_view_property" type="object" class="oe_stat_button" icon="fa-building" invisible="not property_id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Property</span>
+                    </div>
+                </button>
+                <button name="action_view_matched_properties" type="object" class="oe_stat_button" icon="fa-building-o">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Matches</span>
+                    </div>
+                </button>
+            </div>
+            <xpath expr="//group[@name='opportunity_partner']" position="after">
+                <group string="Property Inquiry">
+                    <field name="inquiry_type"/>
+                    <field name="buyer_seller_rental"/>
+                    <field name="property_id"/>
+                    <field name="property_owner_id"/>
+                    <field name="budget"/>
+                    <field name="preferred_location"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

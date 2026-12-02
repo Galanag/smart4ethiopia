@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bls_travel_event_root" name="Travel &amp; Events" sequence="85"
+              groups="bls_travel_event_management.group_travel_event_user"/>
+
+    <menuitem id="menu_bls_travel" name="Travel" parent="menu_bls_travel_event_root" sequence="10"/>
+    <menuitem id="menu_bls_travel_requests" name="Travel Requests"
+              parent="menu_bls_travel" action="action_bls_travel_request" sequence="10"/>
+    <menuitem id="menu_bls_travel_itineraries" name="Itineraries"
+              parent="menu_bls_travel" action="action_bls_travel_itinerary" sequence="20"/>
+
+    <menuitem id="menu_bls_events" name="Events" parent="menu_bls_travel_event_root" sequence="20"/>
+    <menuitem id="menu_bls_events_list" name="Events"
+              parent="menu_bls_events" action="action_bls_event" sequence="10"/>
+    <menuitem id="menu_bls_event_schedules" name="Event Schedules"
+              parent="menu_bls_events" action="action_bls_event_schedule" sequence="20"/>
+
+    <menuitem id="menu_bls_reporting" name="Reporting" parent="menu_bls_travel_event_root" sequence="30"/>
+    <menuitem id="menu_bls_travel_analysis" name="Travel Analysis"
+              parent="menu_bls_reporting" action="action_bls_travel_request" sequence="10"/>
+    <menuitem id="menu_bls_event_analysis" name="Event Analysis"
+              parent="menu_bls_reporting" action="action_bls_event" sequence="20"/>
+
+    <menuitem id="menu_bls_configuration" name="Configuration"
+              parent="menu_bls_travel_event_root" sequence="90"
+              groups="bls_travel_event_management.group_travel_event_manager"/>
+    <menuitem id="menu_bls_travel_services" name="Travel Services"
+              parent="menu_bls_configuration" action="action_bls_travel_service" sequence="10"/>
+    <menuitem id="menu_bls_event_types" name="Event Types"
+              parent="menu_bls_configuration" action="action_bls_event_type" sequence="20"/>
+</odoo>

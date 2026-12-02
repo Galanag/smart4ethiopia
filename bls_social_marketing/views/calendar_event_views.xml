@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_calendar_event_form_marketing" model="ir.ui.view">
+        <field name="name">calendar.event.form.marketing</field>
+        <field name="model">calendar.event</field>
+        <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+        <field name="arch" type="xml">
+            <field name="categ_ids" position="after">
+                <field name="marketing_campaign_id"/>
+                <field name="social_post_id" domain="[('campaign_id', '=?', marketing_campaign_id)]"/>
+            </field>
+        </field>
+    </record>
+</odoo>

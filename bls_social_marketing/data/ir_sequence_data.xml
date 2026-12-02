@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_marketing_campaign" model="ir.sequence">
+        <field name="name">Marketing Campaign</field>
+        <field name="code">bls.marketing.campaign</field>
+        <field name="prefix">MC/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_social_post" model="ir.sequence">
+        <field name="name">Social Post</field>
+        <field name="code">bls.social.post</field>
+        <field name="prefix">SP/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

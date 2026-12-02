@@ -1,0 +1,27 @@
+{
+    'name': 'bls_property_management',
+    'version': '19.0.1.0.0',
+    'category': 'Real Estate',
+    'summary': 'Reusable property management workflow layer',
+    'depends': ['base', 'mail', 'crm', 'sale', 'sale_crm', 'contacts', 'project', 'account'],
+    'data': [
+        'security/property_security.xml',
+        'security/ir.model.access.csv',
+        'data/property_sequence.xml',
+        'data/property_status_data.xml',
+        'views/bls_property_status_views.xml',
+        'views/bls_property_views.xml',
+        'views/bls_property_type_views.xml',
+        'views/bls_property_requirement_views.xml',
+        'views/bls_property_maintenance_views.xml',
+        'views/res_partner_views.xml',
+        'views/crm_lead_views.xml',
+        'views/sale_order_views.xml',
+        'views/account_move_views.xml',
+        'views/property_menus.xml',
+    ],
+    'installable': True,
+    'application': True,
+    'license': 'LGPL-3',
+}
+

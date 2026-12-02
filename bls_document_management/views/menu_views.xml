@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Main Menu -->
+    <menuitem id="menu_bls_document_root" name="Documents" sequence="50"/>
+
+    <!-- Document Submenus -->
+    <menuitem id="menu_bls_document_my" name="My Documents" parent="menu_bls_document_root" action="action_bls_document_my" sequence="10"/>
+    <menuitem id="menu_bls_document_company" name="Company Documents" parent="menu_bls_document_root" action="action_bls_document_company" sequence="20"/>
+    <menuitem id="menu_bls_document_all" name="All Documents" parent="menu_bls_document_root" action="action_bls_document_all" sequence="30"/>
+    <menuitem id="menu_bls_document_expiring" name="Expiring Documents" parent="menu_bls_document_root" action="action_bls_document_expiring" sequence="40"/>
+    <menuitem id="menu_bls_document_archived" name="Archived Documents" parent="menu_bls_document_root" action="action_bls_document_archived" sequence="50"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_bls_document_config" name="Configuration" parent="menu_bls_document_root" sequence="100" groups="bls_document_management.group_document_manager"/>
+    
+    <menuitem id="menu_bls_document_folder" name="Folders / Workspaces" parent="menu_bls_document_config" action="action_bls_document_folder" sequence="10"/>
+    <menuitem id="menu_bls_document_type" name="Document Types" parent="menu_bls_document_config" action="action_bls_document_type" sequence="20"/>
+    <menuitem id="menu_bls_document_tag" name="Tags" parent="menu_bls_document_config" action="action_bls_document_tag" sequence="30"/>
+</odoo>

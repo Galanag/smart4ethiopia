@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bls_property_user,bls.property.user,model_bls_property,group_property_user,1,1,1,0
+access_bls_property_manager,bls.property.manager,model_bls_property,group_property_manager,1,1,1,1
+access_bls_property_type_user,bls.property.type.user,model_bls_property_type,group_property_user,1,0,0,0
+access_bls_property_type_admin,bls.property.type.admin,model_bls_property_type,group_property_administrator,1,1,1,1
+access_bls_property_requirement_user,bls.property.requirement.user,model_bls_property_requirement,group_property_user,1,1,1,0
+access_bls_property_requirement_manager,bls.property.requirement.manager,model_bls_property_requirement,group_property_manager,1,1,1,1
+access_bls_property_maintenance_user,bls.property.maintenance.user,model_bls_property_maintenance,group_property_user,1,1,1,0
+access_bls_property_maintenance_manager,bls.property.maintenance.manager,model_bls_property_maintenance,group_property_manager,1,1,1,1
+access_bls_property_status_user,bls.property.status.user,model_bls_property_status,group_property_user,1,0,0,0
+access_bls_property_status_admin,bls.property.status.admin,model_bls_property_status,group_property_administrator,1,1,1,1

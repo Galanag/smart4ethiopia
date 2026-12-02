@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bls_travel_service_list" model="ir.ui.view">
+        <field name="name">bls.travel.service.list</field>
+        <field name="model">bls.travel.service</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="product_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bls_travel_service_form" model="ir.ui.view">
+        <field name="name">bls.travel.service.form</field>
+        <field name="model">bls.travel.service</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="company_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="product_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bls_travel_service_search" model="ir.ui.view">
+        <field name="name">bls.travel.service.search</field>
+        <field name="model">bls.travel.service</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company_id"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <group>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bls_travel_service" model="ir.actions.act_window">
+        <field name="name">Travel Services</field>
+        <field name="res_model">bls.travel.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_bls_travel_service_search"/>
+    </record>
+</odoo>

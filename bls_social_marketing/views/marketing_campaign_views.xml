@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_marketing_campaign_kanban" model="ir.ui.view">
+        <field name="name">bls.marketing.campaign.kanban</field>
+        <field name="model">bls.marketing.campaign</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column" sample="1">
+                <field name="state"/>
+                <field name="currency_id"/>
+                <progressbar field="activity_state" colors='{"planned": "success", "today": "warning", "overdue": "danger"}'/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="reference"/>
+                        <field name="company_id"/>
+                        <field name="user_id" widget="many2one_avatar_user"/>
+                        <field name="date_start"/>
+                        <field name="budget" widget="monetary"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_marketing_campaign_list" model="ir.ui.view">
+        <field name="name">bls.marketing.campaign.list</field>
+        <field name="model">bls.marketing.campaign</field>
+        <field name="arch" type="xml">
+            <list string="Campaigns" sample="1">
+                <field name="reference"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="budget" sum="Budget" widget="monetary"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="lead_count" optional="show"/>
+                <field name="revenue_total" optional="show" widget="monetary"/>
+                <field name="state" widget="badge"
+                    decoration-info="state == 'draft'"
+                    decoration-warning="state == 'planned'"
+                    decoration-success="state in ('running', 'completed')"
+                    decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_marketing_campaign_form" model="ir.ui.view">
+        <field name="name">bls.marketing.campaign.form</field>
+        <field name="model">bls.marketing.campaign</field>
+        <field name="arch" type="xml">
+            <form string="Marketing Campaign">
+                <header>
+                    <button name="action_plan" type="object" string="Plan" invisible="state != 'draft'" class="oe_highlight"/>
+                    <button name="action_start" type="object" string="Start" invisible="state not in ('draft', 'planned')" class="oe_highlight"/>
+                    <button name="action_complete" type="object" string="Complete" invisible="state != 'running'" class="oe_highlight"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('completed', 'cancelled')" confirm="Cancel this campaign?"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft" invisible="state not in ('completed', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,planned,running,completed" options="{'clickable': '0'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_posts" type="object" class="oe_stat_button" icon="fa-comments">
+                            <field name="post_count" widget="statinfo" string="Social Posts"/>
+                        </button>
+                        <button name="action_view_leads" type="object" class="oe_stat_button" icon="fa-filter">
+                            <field name="lead_count" widget="statinfo" string="CRM Leads"/>
+                        </button>
+                        <button name="action_view_opportunities" type="object" class="oe_stat_button" icon="fa-star">
+                            <field name="opportunity_count" widget="statinfo" string="Opportunities"/>
+                        </button>
+                        <button name="action_view_sales" type="object" class="oe_stat_button" icon="fa-usd">
+                            <field name="sale_order_count" widget="statinfo" string="Sales"/>
+                        </button>
+                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="document_count" widget="statinfo" string="Documents"/>
+                        </button>
+                        <button name="action_view_external_documents" type="object" class="oe_stat_button" icon="fa-folder-open" invisible="not has_external_documents">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Document Management</span>
+                            </div>
+                        </button>
+                    </div>
+                    <field name="has_external_documents" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-danger" invisible="state != 'cancelled'"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Campaign name"/></h1>
+                        <h2><field name="reference" readonly="1"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="company_id"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="team_id" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="budget"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="active" invisible="1"/>
+                            <field name="utm_campaign_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="objective" placeholder="What this campaign should achieve"/>
+                        <field name="target_audience" placeholder="Who the campaign is for"/>
+                    </group>
+                    <notebook>
+                        <page string="Products / Services" name="products">
+                            <field name="product_ids" widget="many2many_tags" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+                        </page>
+                        <page string="Social Posts" name="posts">
+                            <field name="post_ids" context="{'default_company_id': company_id, 'default_user_id': user_id}">
+                                <list>
+                                    <field name="reference"/>
+                                    <field name="name"/>
+                                    <field name="platform_id"/>
+                                    <field name="planned_date"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Meetings" name="meetings">
+                            <field name="meeting_ids" context="{'default_name': name}">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="start"/>
+                                    <field name="stop"/>
+                                    <field name="user_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Documents" name="documents">
+                            <field name="document_ids" context="{'default_company_id': company_id, 'default_user_id': uid}">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="category"/>
+                                    <field name="filename"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Campaign notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_marketing_campaign_calendar" model="ir.ui.view">
+        <field name="name">bls.marketing.campaign.calendar</field>
+        <field name="model">bls.marketing.campaign</field>
+        <field name="arch" type="xml">
+            <calendar string="Campaign Dates" date_start="date_start" date_stop="date_end" color="company_id" mode="month" quick_create="0">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="user_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_marketing_campaign_search" model="ir.ui.view">
+        <field name="name">bls.marketing.campaign.search</field>
+        <field name="model">bls.marketing.campaign</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="reference"/>
+                <field name="company_id"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <filter string="My Campaigns" name="my_campaigns" domain="[('user_id', '=', uid)]"/>
+                <filter string="Running Campaigns" name="running" domain="[('state', '=', 'running')]"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Planned" name="planned" domain="[('state', '=', 'planned')]"/>
+                <filter string="Completed" name="completed" domain="[('state', '=', 'completed')]"/>
+                <separator/>
+                <filter string="Start Date" name="filter_date_start" date="date_start"/>
+                <filter string="End Date" name="filter_date_end" date="date_end"/>
+                <separator/>
+                <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                <filter string="Responsible User" name="group_user" context="{'group_by': 'user_id'}"/>
+                <filter string="Marketing Team" name="group_team" context="{'group_by': 'team_id'}"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_marketing_campaign_pivot" model="ir.ui.view">
+        <field name="name">bls.marketing.campaign.pivot</field>
+        <field name="model">bls.marketing.campaign</field>
+        <field name="arch" type="xml">
+            <pivot string="Campaign Analysis" sample="1">
+                <field name="company_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="budget" type="measure"/>
+                <field name="lead_count" type="measure"/>
+                <field name="opportunity_count" type="measure"/>
+                <field name="won_count" type="measure"/>
+                <field name="sale_order_count" type="measure"/>
+                <field name="revenue_total" type="measure"/>
+                <field name="post_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_marketing_campaign_graph" model="ir.ui.view">
+        <field name="name">bls.marketing.campaign.graph</field>
+        <field name="model">bls.marketing.campaign</field>
+        <field name="arch" type="xml">
+            <graph string="Campaign Analysis" type="bar" sample="1">
+                <field name="state"/>
+                <field name="company_id"/>
+                <field name="revenue_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_marketing_campaign" model="ir.actions.act_window">
+        <field name="name">Campaigns</field>
+        <field name="res_model">bls.marketing.campaign</field>
+        <field name="view_mode">kanban,list,form,calendar,activity,pivot,graph</field>
+        <field name="context">{'search_default_my_campaigns': 1}</field>
+    </record>
+
+    <record id="action_campaign_analysis" model="ir.actions.act_window">
+        <field name="name">Campaign Analysis</field>
+        <field name="res_model">bls.marketing.campaign</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="view_marketing_campaign_search"/>
+        <field name="context">{'search_default_group_company': 1, 'search_default_group_state': 1}</field>
+    </record>
+    <record id="action_campaign_analysis_pivot" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_marketing_campaign_pivot"/>
+        <field name="act_window_id" ref="action_campaign_analysis"/>
+    </record>
+    <record id="action_campaign_analysis_graph" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_marketing_campaign_graph"/>
+        <field name="act_window_id" ref="action_campaign_analysis"/>
+    </record>
+</odoo>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Company rules apply to everyone, including reporting pivots on these models. -->
+    <record id="rule_campaign_company" model="ir.rule">
+        <field name="name">Marketing campaign: multi-company</field>
+        <field name="model_id" ref="model_bls_marketing_campaign"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_social_account_company" model="ir.rule">
+        <field name="name">Social account: multi-company</field>
+        <field name="model_id" ref="model_bls_social_account"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_social_post_company" model="ir.rule">
+        <field name="name">Social post: multi-company</field>
+        <field name="model_id" ref="model_bls_social_post"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_marketing_document_company" model="ir.rule">
+        <field name="name">Marketing document: multi-company</field>
+        <field name="model_id" ref="model_bls_marketing_document"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Users edit the campaigns and posts assigned to them. Managers edit every record in their companies. -->
+    <record id="rule_campaign_user_edit" model="ir.rule">
+        <field name="name">Marketing campaign: user edits assigned campaigns</field>
+        <field name="model_id" ref="model_bls_marketing_campaign"/>
+        <field name="groups" eval="[(4, ref('group_social_marketing_user'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_campaign_manager_edit" model="ir.rule">
+        <field name="name">Marketing campaign: manager edits company campaigns</field>
+        <field name="model_id" ref="model_bls_marketing_campaign"/>
+        <field name="groups" eval="[(4, ref('group_social_marketing_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_social_post_user_edit" model="ir.rule">
+        <field name="name">Social post: user edits assigned posts</field>
+        <field name="model_id" ref="model_bls_social_post"/>
+        <field name="groups" eval="[(4, ref('group_social_marketing_user'))]"/>
+        <field name="domain_force">['|', ('user_id', '=', user.id), ('campaign_id.user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_social_post_manager_edit" model="ir.rule">
+        <field name="name">Social post: manager edits company posts</field>
+        <field name="model_id" ref="model_bls_social_post"/>
+        <field name="groups" eval="[(4, ref('group_social_marketing_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_marketing_document_user_edit" model="ir.rule">
+        <field name="name">Marketing document: user edits assigned documents</field>
+        <field name="model_id" ref="model_bls_marketing_document"/>
+        <field name="groups" eval="[(4, ref('group_social_marketing_user'))]"/>
+        <field name="domain_force">['|', '|', ('user_id', '=', user.id), ('campaign_id.user_id', '=', user.id), ('post_id.user_id', '=', user.id)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_marketing_document_manager_edit" model="ir.rule">
+        <field name="name">Marketing document: manager edits company documents</field>
+        <field name="model_id" ref="model_bls_marketing_document"/>
+        <field name="groups" eval="[(4, ref('group_social_marketing_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>

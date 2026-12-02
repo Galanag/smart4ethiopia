@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bls_property_requirement_form" model="ir.ui.view">
+        <field name="name">bls.property.requirement.form</field>
+        <field name="model">bls.property.requirement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_find_matching_properties" string="Find Matching Properties" type="object" class="oe_highlight"/>
+                    <field name="status" widget="statusbar" statusbar_visible="open,matched,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="customer_id"/>
+                            <field name="crm_opportunity_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="requirement_type"/>
+                            <field name="property_type_id"/>
+                            <field name="preferred_location"/>
+                        </group>
+                    </group>
+                    <group string="Criteria">
+                        <group>
+                            <field name="min_price"/>
+                            <field name="max_price"/>
+                        </group>
+                        <group>
+                            <field name="bedrooms"/>
+                            <field name="bathrooms"/>
+                            <field name="min_area"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Matched Properties">
+                            <field name="matched_property_ids"/>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bls_property_requirement_tree" model="ir.ui.view">
+        <field name="name">bls.property.requirement.tree</field>
+        <field name="model">bls.property.requirement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="requirement_type"/>
+                <field name="property_type_id"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_bls_property_requirement" model="ir.actions.act_window">
+        <field name="name">Property Requirements</field>
+        <field name="res_model">bls.property.requirement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bls_property_root" name="Property Management" web_icon="bls_property_management,static/description/icon.png" sequence="50" />
+    
+    <menuitem id="menu_bls_property_operations" name="Operations" parent="menu_bls_property_root" sequence="10"/>
+    <menuitem id="menu_bls_property_maintenance" name="Maintenance" parent="menu_bls_property_root" sequence="20"/>
+    <menuitem id="menu_bls_property_configuration" name="Configuration" parent="menu_bls_property_root" sequence="100"/>
+    
+    <menuitem id="menu_bls_property_list" name="Properties" parent="menu_bls_property_operations" action="action_bls_property" sequence="10"/>
+    <menuitem id="menu_bls_property_requirements" name="Requirements" parent="menu_bls_property_operations" action="action_bls_property_requirement" sequence="20"/>
+    
+    <menuitem id="menu_bls_property_maintenance_list" name="Maintenance Requests" parent="menu_bls_property_maintenance" action="action_bls_property_maintenance" sequence="10"/>
+    
+    <menuitem id="menu_bls_property_type" name="Property Types" parent="menu_bls_property_configuration" action="action_bls_property_type" sequence="10"/>
+    <menuitem id="menu_bls_property_status" name="Property Statuses" parent="menu_bls_property_configuration" action="action_bls_property_status" sequence="20"/>
+</odoo>
+

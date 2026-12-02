@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="school360_dashboard.DashboardMain" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('dashboard_body')]/div[hasclass('tab_content')]" position="before">
+            <div class="kpi_flexible_row" t-if="!state.isLoading and state.data and state.data.bls">
+                <div class="kpi_card border_blue">
+                    <div class="kpi_data"><div class="kpi_title">Active Documents</div><div class="kpi_value"><t t-esc="getBLS().active_documents"/></div></div>
+                    <div class="kpi_icon"><i class="fa fa-folder-open"/></div>
+                </div>
+                <div class="kpi_card border_teal">
+                    <div class="kpi_data"><div class="kpi_title">Campus Facilities</div><div class="kpi_value"><t t-esc="getBLS().campus_properties"/></div></div>
+                    <div class="kpi_icon"><i class="fa fa-building"/></div>
+                </div>
+                <div class="kpi_card border_orange">
+                    <div class="kpi_data"><div class="kpi_title">Open Maintenance</div><div class="kpi_value"><t t-esc="getBLS().open_maintenance"/></div></div>
+                    <div class="kpi_icon"><i class="fa fa-wrench"/></div>
+                </div>
+                <div class="kpi_card border_green">
+                    <div class="kpi_data"><div class="kpi_title">Referrals</div><div class="kpi_value"><t t-esc="getBLS().admission_referrals"/></div></div>
+                    <div class="kpi_icon"><i class="fa fa-share-alt"/></div>
+                </div>
+                <div class="kpi_card border_blue">
+                    <div class="kpi_data"><div class="kpi_title">Active Campaigns</div><div class="kpi_value"><t t-esc="getBLS().marketing_campaigns"/></div></div>
+                    <div class="kpi_icon"><i class="fa fa-bullhorn"/></div>
+                </div>
+                <div class="kpi_card border_teal">
+                    <div class="kpi_data"><div class="kpi_title">Upcoming Events</div><div class="kpi_value"><t t-esc="getBLS().upcoming_events"/></div></div>
+                    <div class="kpi_icon"><i class="fa fa-calendar"/></div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

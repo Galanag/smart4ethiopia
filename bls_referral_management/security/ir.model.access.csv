@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_referral_user,referral.user,model_bls_referral,bls_referral_management.group_referral_user,1,1,1,0
+access_referral_manager,referral.manager,model_bls_referral,bls_referral_management.group_referral_manager,1,1,1,1
+access_referral_admin,referral.admin,model_bls_referral,bls_referral_management.group_referral_admin,1,1,1,1
+access_commission_user,commission.user,model_bls_referral_commission,bls_referral_management.group_referral_user,1,0,0,0
+access_commission_manager,commission.manager,model_bls_referral_commission,bls_referral_management.group_referral_manager,1,1,0,0
+access_commission_admin,commission.admin,model_bls_referral_commission,bls_referral_management.group_referral_admin,1,1,1,1
+access_service_user,service.user,model_bls_referral_service,bls_referral_management.group_referral_user,1,0,0,0
+access_service_admin,service.admin,model_bls_referral_service,bls_referral_management.group_referral_admin,1,1,1,1
+access_rule_manager,rule.manager,model_bls_referral_commission_rule,bls_referral_management.group_referral_manager,1,0,0,0
+access_rule_admin,rule.admin,model_bls_referral_commission_rule,bls_referral_management.group_referral_admin,1,1,1,1

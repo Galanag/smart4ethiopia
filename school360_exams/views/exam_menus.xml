@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem
+        id="menu_exam_root"
+        name="Exams"
+        parent="school360_base.school360_menu_root"
+        sequence="40"
+        groups="school360_base.group_school_administrator,school360_base.group_school_principal,school360_base.group_school_teacher"
+    />
+
+    <menuitem
+        id="menu_exam_exam"
+        name="Exams"
+        parent="menu_exam_root"
+        action="action_exam_exam"
+        sequence="10"
+        groups="school360_base.group_school_administrator,school360_base.group_school_principal,school360_base.group_school_teacher"
+    />
+
+    <menuitem
+        id="menu_exam_result"
+        name="Results"
+        parent="menu_exam_root"
+        action="action_exam_result"
+        sequence="20"
+        groups="school360_base.group_school_administrator,school360_base.group_school_principal,school360_base.group_school_teacher"
+    />
+</odoo>

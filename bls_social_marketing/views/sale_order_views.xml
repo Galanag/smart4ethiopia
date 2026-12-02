@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_marketing" model="ir.ui.view">
+        <field name="name">sale.order.form.marketing</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale_reporting']/field[@name='source_id']" position="after">
+                <field name="marketing_campaign_id" readonly="1"/>
+                <field name="social_platform_id" readonly="1"/>
+                <field name="social_account_id" readonly="1"/>
+                <field name="social_post_id" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sale_order_search_marketing" model="ir.ui.view">
+        <field name="name">sale.order.search.marketing</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="marketing_campaign_id"/>
+                <field name="social_platform_id"/>
+                <filter string="Marketing Campaign" name="group_marketing_campaign" context="{'group_by': 'marketing_campaign_id'}"/>
+                <filter string="Social Platform" name="group_social_platform" context="{'group_by': 'social_platform_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

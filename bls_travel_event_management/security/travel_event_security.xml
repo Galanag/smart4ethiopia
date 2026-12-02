@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Create privilege categories first -->
+        <record model="ir.module.category" id="module_category_travel_event">
+            <field name="name">Travel and Events</field>
+            <field name="description">Travel and event operational management.</field>
+            <field name="sequence">70</field>
+        </record>
+
+        <!-- Create privileges linked to the category -->
+        <record model="res.groups.privilege" id="res_groups_privilege_travel_event">
+            <field name="name">Travel and Events</field>
+            <field name="category_id" ref="module_category_travel_event"/>
+        </record>
+
+        <!-- Travel/Event User Group -->
+        <record id="group_travel_event_user" model="res.groups">
+            <field name="name">Travel/Event User</field>
+            <field name="privilege_id" ref="res_groups_privilege_travel_event"/>
+        </record>
+
+        <!-- Travel/Event Manager Group -->
+        <record id="group_travel_event_manager" model="res.groups">
+            <field name="name">Travel/Event Manager</field>
+            <field name="privilege_id" ref="res_groups_privilege_travel_event"/>
+            <field name="implied_ids" eval="[(4, ref('group_travel_event_user'))]"/>
+        </record>
+
+        <!-- Travel/Event Administrator Group -->
+        <record id="group_travel_event_admin" model="res.groups">
+            <field name="name">Travel/Event Administrator</field>
+            <field name="privilege_id" ref="res_groups_privilege_travel_event"/>
+            <field name="implied_ids" eval="[(4, ref('group_travel_event_manager'))]"/>
+        </record>
+
+        <!-- Travel Request Company Rule -->
+        <record id="travel_request_company_rule" model="ir.rule">
+            <field name="name">Travel Request: Company</field>
+            <field name="model_id" ref="model_bls_travel_request"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Travel Service Company Rule -->
+        <record id="travel_service_company_rule" model="ir.rule">
+            <field name="name">Travel Service: Company</field>
+            <field name="model_id" ref="model_bls_travel_service"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Travel Itinerary Company Rule -->
+        <record id="travel_itinerary_company_rule" model="ir.rule">
+            <field name="name">Travel Itinerary: Company</field>
+            <field name="model_id" ref="model_bls_travel_itinerary"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Event Company Rule -->
+        <record id="event_company_rule" model="ir.rule">
+            <field name="name">Event: Company</field>
+            <field name="model_id" ref="model_bls_event"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Event Type Company Rule -->
+        <record id="event_type_company_rule" model="ir.rule">
+            <field name="name">Event Type: Company</field>
+            <field name="model_id" ref="model_bls_event_type"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+        <!-- Event Schedule Company Rule -->
+        <record id="event_schedule_company_rule" model="ir.rule">
+            <field name="name">Event Schedule: Company</field>
+            <field name="model_id" ref="model_bls_event_schedule"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+
+    </data>
+</odoo>

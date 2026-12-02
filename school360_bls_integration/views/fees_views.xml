@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_school360_fees_form_bls_integration" model="ir.ui.view">
+        <field name="name">school360.fees.form.bls.integration</field>
+        <field name="model">school360.fees</field>
+        <field name="inherit_id" ref="school360_fees.view_fees_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Referral">
+                    <group>
+                        <group>
+                            <field name="referral_id"/>
+                            <field name="referral_commission_id"/>
+                        </group>
+                        <group>
+                            <field name="referral_discount_amount"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

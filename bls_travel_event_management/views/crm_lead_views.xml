@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_crm_lead_form_bls_travel_event" model="ir.ui.view">
+        <field name="name">crm.lead.form.bls.travel.event</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_create_travel_request" type="object"
+                        string="Create Travel Request"
+                        class="btn-secondary"
+                        invisible="travel_request_id"/>
+                <button name="action_create_event" type="object"
+                        string="Create Event"
+                        class="btn-secondary"
+                        invisible="event_id"/>
+            </xpath>
+            <xpath expr="//sheet//div[@name='button_box']" position="inside">
+                <button name="action_view_travel_request" type="object"
+                        class="oe_stat_button" icon="fa-plane"
+                        invisible="not travel_request_id">
+                    <field name="travel_request_count" widget="statinfo" string="Travel"/>
+                </button>
+                <button name="action_view_event" type="object"
+                        class="oe_stat_button" icon="fa-calendar"
+                        invisible="not event_id">
+                    <field name="event_count" widget="statinfo" string="Event"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="travel_service_id"
+                       invisible="not travel_request_id and not travel_destination and not travel_departure_date and not travel_return_date"/>
+                <field name="travel_destination"
+                       invisible="not travel_request_id and not travel_service_id"/>
+                <field name="travel_departure_date"
+                       invisible="not travel_request_id and not travel_service_id"/>
+                <field name="travel_return_date"
+                       invisible="not travel_request_id and not travel_service_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

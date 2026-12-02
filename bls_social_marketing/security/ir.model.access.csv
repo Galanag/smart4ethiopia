@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bls_social_platform_user,bls.social.platform.user,model_bls_social_platform,group_social_marketing_user,1,0,0,0
+access_bls_social_platform_admin,bls.social.platform.admin,model_bls_social_platform,group_social_marketing_administrator,1,1,1,1
+access_bls_social_account_user,bls.social.account.user,model_bls_social_account,group_social_marketing_user,1,0,0,0
+access_bls_social_account_admin,bls.social.account.admin,model_bls_social_account,group_social_marketing_administrator,1,1,1,1
+access_bls_social_content_type_user,bls.social.content.type.user,model_bls_social_content_type,group_social_marketing_user,1,0,0,0
+access_bls_social_content_type_admin,bls.social.content.type.admin,model_bls_social_content_type,group_social_marketing_administrator,1,1,1,1
+access_bls_marketing_campaign_user,bls.marketing.campaign.user,model_bls_marketing_campaign,group_social_marketing_user,1,1,1,1
+access_bls_marketing_campaign_manager,bls.marketing.campaign.manager,model_bls_marketing_campaign,group_social_marketing_manager,1,1,1,1
+access_bls_social_post_user,bls.social.post.user,model_bls_social_post,group_social_marketing_user,1,1,1,1
+access_bls_social_post_manager,bls.social.post.manager,model_bls_social_post,group_social_marketing_manager,1,1,1,1
+access_bls_marketing_document_user,bls.marketing.document.user,model_bls_marketing_document,group_social_marketing_user,1,1,1,1
+access_bls_marketing_document_manager,bls.marketing.document.manager,model_bls_marketing_document,group_social_marketing_manager,1,1,1,1
+access_bls_social_post_reject_manager,bls.social.post.reject.manager,model_bls_social_post_reject,group_social_marketing_manager,1,1,1,1

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_social_account_list" model="ir.ui.view">
+        <field name="name">bls.social.account.list</field>
+        <field name="model">bls.social.account</field>
+        <field name="arch" type="xml">
+            <list string="Social Accounts">
+                <field name="name"/>
+                <field name="platform_id"/>
+                <field name="company_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="profile_url" optional="hide"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_social_account_form" model="ir.ui.view">
+        <field name="name">bls.social.account.form</field>
+        <field name="model">bls.social.account</field>
+        <field name="arch" type="xml">
+            <form string="Social Account">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Page or profile name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="platform_id"/>
+                            <field name="company_id"/>
+                            <field name="profile_url" widget="url"/>
+                        </group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Access notes, audience or posting guidelines"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_social_account_search" model="ir.ui.view">
+        <field name="name">bls.social.account.search</field>
+        <field name="model">bls.social.account</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="platform_id"/>
+                <field name="company_id"/>
+                <field name="user_id"/>
+                <filter string="My Accounts" name="my_accounts" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Platform" name="group_platform" context="{'group_by': 'platform_id'}"/>
+                <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_social_account" model="ir.actions.act_window">
+        <field name="name">Social Accounts</field>
+        <field name="res_model">bls.social.account</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

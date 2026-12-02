@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_property_form" model="ir.ui.view">
+        <field name="name">sale.order.property.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                    <field name="document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </div>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="property_id"/>
+                <field name="requirement_id"/>
+                <field name="crm_opportunity_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

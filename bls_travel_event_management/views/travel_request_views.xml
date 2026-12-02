@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bls_travel_request_kanban" model="ir.ui.view">
+        <field name="name">bls.travel.request.kanban</field>
+        <field name="model">bls.travel.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="destination"/>
+                <field name="departure_date"/>
+                <field name="return_date"/>
+                <field name="travel_service_id"/>
+                <field name="responsible_id"/>
+                <field name="status"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div><field name="customer_id"/></div>
+                            <div><field name="travel_service_id"/></div>
+                            <div><field name="destination"/></div>
+                            <div>
+                                <field name="departure_date"/> → <field name="return_date"/>
+                            </div>
+                            <div class="mt8">
+                                <field name="status" widget="badge"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_bls_travel_request_list" model="ir.ui.view">
+        <field name="name">bls.travel.request.list</field>
+        <field name="model">bls.travel.request</field>
+        <field name="arch" type="xml">
+            <list default_order="create_date desc">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="company_id"/>
+                <field name="travel_service_id"/>
+                <field name="destination"/>
+                <field name="departure_date"/>
+                <field name="return_date"/>
+                <field name="traveler_count"/>
+                <field name="responsible_id"/>
+                <field name="status" widget="badge"/>
+                <field name="payment_status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bls_travel_request_form" model="ir.ui.view">
+        <field name="name">bls.travel.request.form</field>
+        <field name="model">bls.travel.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm_requirements" string="Confirm Requirements"
+                            type="object" class="btn-secondary"
+                            invisible="status != 'inquiry'"/>
+                    <button name="action_create_quotation" string="Create Quotation"
+                            type="object" class="btn-primary"
+                            invisible="sale_order_id or status in ('cancelled', 'completed')"/>
+                    <button name="action_confirm" string="Confirm Travel"
+                            type="object" class="btn-primary"
+                            invisible="status != 'quoted'"/>
+                    <button name="action_schedule" string="Schedule"
+                            type="object" class="btn-primary"
+                            invisible="status != 'confirmed'"/>
+                    <button name="action_start_service" string="Start Service"
+                            type="object"
+                            invisible="status != 'scheduled'"/>
+                    <button name="action_complete" string="Complete"
+                            type="object"
+                            invisible="status not in ('scheduled', 'in_service')"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object" class="btn-secondary"
+                            invisible="status in ('cancelled', 'completed')"/>
+                    <button name="action_reset_to_inquiry" string="Reset"
+                            type="object"
+                            groups="bls_travel_event_management.group_travel_event_manager"
+                            invisible="status != 'cancelled'"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="inquiry,requirement_confirmed,quoted,confirmed,scheduled,in_service,completed,cancelled"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_crm" type="object" class="oe_stat_button"
+                                icon="fa-star" invisible="not crm_lead_id">
+                            <span class="o_stat_text">CRM Opportunity</span>
+                        </button>
+                        <button name="action_view_sale_order" type="object" class="oe_stat_button"
+                                icon="fa-shopping-cart" invisible="not sale_order_id">
+                            <span class="o_stat_text">Quotation / Sale</span>
+                        </button>
+                        <button name="action_view_itinerary" type="object" class="oe_stat_button" icon="fa-list">
+                            <field name="itinerary_count" widget="statinfo" string="Itinerary"/>
+                        </button>
+                        <button name="action_view_calendar" type="object" class="oe_stat_button" icon="fa-calendar"
+                                invisible="not calendar_count">
+                            <field name="calendar_count" widget="statinfo" string="Calendar"/>
+                        </button>
+                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not document_count">
+                            <field name="document_count" widget="statinfo" string="Documents"/>
+                        </button>
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-money"
+                                invisible="not invoice_count">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+
+                    <group>
+                        <group string="Customer &amp; Commercial">
+                            <field name="customer_id"/>
+                            <field name="company_id"/>
+                            <field name="crm_lead_id"/>
+                            <field name="sale_order_id"/>
+                            <field name="travel_service_id"/>
+                            <field name="responsible_id"/>
+                        </group>
+                        <group string="Travel">
+                            <field name="travel_type"/>
+                            <field name="destination"/>
+                            <field name="departure_date"/>
+                            <field name="return_date"/>
+                            <field name="traveler_count"/>
+                            <field name="payment_status"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Requirements">
+                            <field name="requirements" placeholder="Customer requirements, preferences, special arrangements..."/>
+                        </page>
+                        <page string="Itinerary">
+                            <field name="itinerary_ids">
+                                <list editable="bottom" default_order="date,sequence">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="date"/>
+                                    <field name="start_time" widget="float_time"/>
+                                    <field name="end_time" widget="float_time"/>
+                                    <field name="activity"/>
+                                    <field name="location"/>
+                                    <field name="transportation"/>
+                                    <field name="accommodation"/>
+                                    <field name="responsible_id"/>
+                                    <button name="action_create_calendar_event" type="object"
+                                            icon="fa-calendar" title="Create Calendar Event"
+                                            invisible="calendar_event_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Documents">
+                            <field name="document_ids"/>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                    <group string="Commercial Traceability" invisible="not sale_order_id">
+                        <field name="sale_state"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bls_travel_request_search" model="ir.ui.view">
+        <field name="name">bls.travel.request.search</field>
+        <field name="model">bls.travel.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="destination"/>
+                <field name="travel_service_id"/>
+                <field name="responsible_id"/>
+                <field name="company_id"/>
+                <filter name="upcoming" string="Upcoming"
+                        domain="[('departure_date', '>=', context_today())]"/>
+                <filter name="confirmed" string="Confirmed"
+                        domain="[('status', '=', 'confirmed')]"/>
+                <filter name="scheduled" string="Scheduled"
+                        domain="[('status', '=', 'scheduled')]"/>
+                <filter name="in_service" string="In Progress"
+                        domain="[('status', '=', 'in_service')]"/>
+                <filter name="completed" string="Completed"
+                        domain="[('status', '=', 'completed')]"/>
+                <filter name="cancelled" string="Cancelled"
+                        domain="[('status', '=', 'cancelled')]"/>
+                <group>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_responsible" string="Responsible" context="{'group_by': 'responsible_id'}"/>
+                    <filter name="group_service" string="Travel Service" context="{'group_by': 'travel_service_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_bls_travel_request_calendar" model="ir.ui.view">
+        <field name="name">bls.travel.request.calendar</field>
+        <field name="model">bls.travel.request</field>
+        <field name="arch" type="xml">
+            <calendar string="Travel Requests" date_start="departure_date" date_stop="return_date"
+                      color="responsible_id">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="destination"/>
+                <field name="responsible_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_bls_travel_request_pivot" model="ir.ui.view">
+        <field name="name">bls.travel.request.pivot</field>
+        <field name="model">bls.travel.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Travel Analysis">
+                <field name="travel_service_id" type="row"/>
+                <field name="status" type="col"/>
+                <field name="traveler_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_bls_travel_request_graph" model="ir.ui.view">
+        <field name="name">bls.travel.request.graph</field>
+        <field name="model">bls.travel.request</field>
+        <field name="arch" type="xml">
+            <graph string="Travel Analysis" type="bar">
+                <field name="travel_service_id"/>
+                <field name="traveler_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_bls_travel_request" model="ir.actions.act_window">
+        <field name="name">Travel Requests</field>
+        <field name="res_model">bls.travel.request</field>
+        <field name="view_mode">kanban,list,form,calendar,pivot,graph</field>
+        <field name="search_view_id" ref="view_bls_travel_request_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,63 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_school360_section_tree" model="ir.ui.view">
+        <field name="name">school360_academic.section.tree</field>
+        <field name="model">school360_academic.section</field>
+        <field name="arch" type="xml">
+            <list string="Grade Sections">
+                <field name="name"/>
+                <field name="grade_id"/>
+                <field name="class_teacher_id"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_school360_section_form" model="ir.ui.view">
+        <field name="name">school360_academic.section.form</field>
+        <field name="model">school360_academic.section</field>
+        <field name="arch" type="xml">
+            <form string="Grade Section">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="grade_id"/>
+                        <field name="class_teacher_id" widget="many2one"/>
+                        <field name="company_id" readonly="1"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_school360_section_search" model="ir.ui.view">
+        <field name="name">school360_academic.section.search</field>
+        <field name="model">school360_academic.section</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="grade_id"/>
+                <field name="class_teacher_id"/>
+                <filter name="filter_active" string="Active" domain="[('active','=',True)]"/>
+                <group>
+                    <filter name="group_grade" string="Grade" context="{'group_by':'grade_id'}"/>
+                    <filter name="group_teacher" string="Class Teacher" context="{'group_by':'class_teacher_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_academic_section" model="ir.actions.act_window">
+        <field name="name">Sections</field>
+        <field name="res_model">school360_academic.section</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_school360_section_search"/>
+    </record>
+
+   </odoo>

@@ -1,0 +1,543 @@
+.o_school360_dashboard {
+    $bg-light: #f4f6f9;
+    $bg-dark: #0f172a;
+    $sidebar-bg: #1f2937;
+    $sidebar-bg-dark: #111827;
+    $card-bg: #ffffff;
+    $card-bg-dark: #1e293b;
+    $text: #1f2937;
+    $text-muted: #6b7280;
+    $text-dark: #e5e7eb;
+    $text-muted-dark: #94a3b8;
+    $border: #e5e7eb;
+    $border-dark: #334155;
+    $blue: #4e73df;
+    $green: #1cc88a;
+    $orange: #f6c23e;
+    $teal: #36b9cc;
+    $red: #e74a3b;
+    $shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    background: $bg-light;
+    color: $text;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    &.dark-mode {
+        background: $bg-dark;
+        color: $text-dark;
+
+        .dashboard_sidebar {
+            background: $sidebar-bg-dark;
+            border-right-color: $border-dark;
+        }
+        .dashboard_body {
+            background: $bg-dark;
+        }
+        .dashboard_filter_bar,
+        .kpi_card,
+        .chart_card,
+        .dashboard_footer {
+            background: $card-bg-dark;
+            border-color: $border-dark;
+            color: $text-dark;
+        }
+        .filter_group label,
+        .kpi_title,
+        .chart_card h5 {
+            color: $text-muted-dark;
+        }
+        .kpi_value {
+            color: #f8fafc;
+        }
+        .filter_group select {
+            background: #0f172a;
+            color: $text-dark;
+            border-color: $border-dark;
+        }
+        .calendar_table th,
+        .calendar_table td {
+            color: $text-dark;
+            border-color: $border-dark;
+        }
+        .calendar_table td.today {
+            color: #fff;
+        }
+        .dashboard_loading_overlay {
+            color: $text-muted-dark;
+        }
+    }
+
+    // Sidebar
+    .dashboard_sidebar {
+        width: 240px;
+        min-width: 240px;
+        background: $sidebar-bg;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        flex-shrink: 0;
+        z-index: 2;
+    }
+
+    .sidebar_logo {
+        padding: 20px 18px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #fff;
+        white-space: nowrap;
+
+        i, .fa {
+            color: #60a5fa;
+            font-size: 1.3rem;
+        }
+    }
+
+    .user_profile_section {
+        padding: 20px 16px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+        .profile_img_container {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+        .profile_icon_placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #cbd5e1;
+        }
+        .profile_name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #f9fafb;
+            word-break: break-word;
+        }
+        .profile_email {
+            font-size: 0.78rem;
+            color: #9ca3af;
+            margin-top: 2px;
+            word-break: break-word;
+        }
+    }
+
+    .sidebar_nav {
+        list-style: none;
+        margin: 0;
+        padding: 12px 0;
+        flex: 1;
+
+        li {
+            padding: 12px 20px;
+            cursor: pointer;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: capitalize;
+            transition: background 0.15s ease, color 0.15s ease;
+            border-left: 3px solid transparent;
+
+            i, .fa {
+                width: 18px;
+                text-align: center;
+                font-size: 0.95rem;
+            }
+
+            &:hover {
+                background: rgba(255, 255, 255, 0.06);
+                color: #fff;
+            }
+
+            &.active {
+                background: rgba(59, 130, 246, 0.15);
+                color: #fff;
+                border-left-color: #60a5fa;
+            }
+        }
+    }
+
+    // Body
+    .dashboard_body {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 20px 24px;
+        background: $bg-light;
+    }
+
+    // Filter bar
+    .dashboard_filter_bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 16px;
+        background: $card-bg;
+        padding: 16px 20px;
+        border-radius: 10px;
+        box-shadow: $shadow;
+        margin-bottom: 20px;
+        border: 1px solid $border;
+    }
+
+    .filter_group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 150px;
+        flex: 1 1 150px;
+        max-width: 220px;
+
+        label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: $text-muted;
+            margin: 0;
+        }
+
+        select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            color: $text;
+            background: #fff;
+            outline: none;
+            transition: border-color 0.15s;
+
+            &:focus {
+                border-color: $blue;
+                box-shadow: 0 0 0 3px rgba(78, 115, 223, 0.12);
+            }
+        }
+    }
+
+    .theme_toggle_wrapper {
+        margin-left: auto;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .theme_toggle_pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px 6px 6px;
+        border-radius: 999px;
+        background: #e5e7eb;
+        color: #374151;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        transition: all 0.2s;
+
+        .toggle_knob {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+            color: #f59e0b;
+        }
+
+        &.active {
+            background: #334155;
+            color: #e2e8f0;
+            .toggle_knob {
+                background: #1e293b;
+                color: #93c5fd;
+            }
+        }
+    }
+
+    .filter_loader {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        color: $text-muted;
+        padding-bottom: 6px;
+    }
+
+    // KPI cards
+    .kpi_flexible_row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .kpi_card {
+        background: $card-bg;
+        border-radius: 10px;
+        padding: 18px 20px;
+        box-shadow: $shadow;
+        border: 1px solid $border;
+        border-left-width: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+
+        &.border_blue { border-left-color: $blue; .kpi_title { color: $blue; } .kpi_icon { color: rgba($blue, 0.25); } }
+        &.border_green { border-left-color: $green; .kpi_title { color: $green; } .kpi_icon { color: rgba($green, 0.25); } }
+        &.border_orange { border-left-color: $orange; .kpi_title { color: #b45309; } .kpi_icon { color: rgba($orange, 0.35); } }
+        &.border_teal { border-left-color: $teal; .kpi_title { color: #0891b2; } .kpi_icon { color: rgba($teal, 0.3); } }
+
+        &.clickable {
+            cursor: default;
+        }
+
+        .kpi_data {
+            min-width: 0;
+        }
+        .kpi_title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 4px;
+            color: $text-muted;
+        }
+        .kpi_value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            line-height: 1.2;
+            word-break: break-word;
+        }
+        .kpi_icon {
+            font-size: 2rem;
+            line-height: 1;
+            flex-shrink: 0;
+            opacity: 0.8;
+        }
+    }
+
+    // Chart cards
+    .chart_card {
+        background: $card-bg;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: $shadow;
+        border: 1px solid $border;
+        margin-bottom: 20px;
+        position: relative;
+        min-height: 320px;
+        display: flex;
+        flex-direction: column;
+
+        h5 {
+            margin: 0 0 16px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        canvas {
+            flex: 1;
+            width: 100% !important;
+            max-height: 280px;
+            min-height: 220px;
+        }
+
+        &.is_bar canvas,
+        &[style*="height"] canvas {
+            max-height: none;
+        }
+
+        &.empty_chart {
+            min-height: 220px;
+        }
+        &.empty_chart::after {
+            content: "No data available";
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #9ca3af;
+            font-size: 0.875rem;
+        }
+    }
+
+    .calendar_card {
+        min-height: 360px;
+    }
+
+    .dashboard_calendar_container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    .calendar_header {
+        text-align: center;
+        font-size: 1rem;
+        margin-bottom: 12px;
+        color: inherit;
+    }
+
+    .calendar_table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+
+        th, td {
+            text-align: center;
+            padding: 8px 4px;
+            border: 1px solid #e5e7eb;
+            font-size: 0.82rem;
+        }
+        th {
+            background: rgba($blue, 0.08);
+            font-weight: 700;
+            color: #374151;
+        }
+        td.today {
+            background: $blue;
+            color: #fff;
+            font-weight: 700;
+            border-radius: 0;
+        }
+    }
+
+    // Loading
+    .dashboard_loading_overlay {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 300px;
+        color: $text-muted;
+        font-size: 0.95rem;
+
+        .spinner-border {
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+    }
+
+    .dashboard_footer {
+        margin-top: auto;
+        padding: 14px 4px 0;
+        text-align: center;
+        font-size: 0.78rem;
+        color: $text-muted;
+    }
+
+    // Responsive
+    @media (max-width: 1200px) {
+        .dashboard_sidebar {
+            width: 210px;
+            min-width: 210px;
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        flex-direction: column;
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+
+        .dashboard_sidebar {
+            width: 100%;
+            min-width: 0;
+            max-height: none;
+        }
+        .sidebar_nav {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 8px;
+            gap: 4px;
+
+            li {
+                flex: 1 1 auto;
+                justify-content: center;
+                padding: 10px 12px;
+                border-left: 0;
+                border-bottom: 3px solid transparent;
+                border-radius: 6px;
+
+                &.active {
+                    border-left-color: transparent;
+                    border-bottom-color: #60a5fa;
+                }
+            }
+        }
+        .user_profile_section {
+            display: none;
+        }
+        .dashboard_body {
+            overflow: visible;
+            padding: 16px;
+        }
+        .theme_toggle_wrapper {
+            margin-left: 0;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .dashboard_filter_bar {
+            padding: 14px;
+        }
+        .filter_group {
+            max-width: none;
+            flex: 1 1 100%;
+        }
+        .kpi_flexible_row {
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        }
+        .chart_card {
+            min-height: 280px;
+            padding: 16px;
+            canvas {
+                min-height: 200px;
+            }
+        }
+    }
+}

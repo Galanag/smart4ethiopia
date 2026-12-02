@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_social_marketing_root"
+        name="Social Marketing"
+        sequence="45"
+        web_icon="bls_social_marketing,static/description/icon.png"
+        groups="bls_social_marketing.group_social_marketing_user"/>
+
+    <menuitem
+        id="menu_marketing_campaigns"
+        name="Campaigns"
+        parent="menu_social_marketing_root"
+        action="action_marketing_campaign"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_content_plan"
+        name="Content Plan"
+        parent="menu_social_marketing_root"
+        action="action_content_plan"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_social_posts"
+        name="Social Posts"
+        parent="menu_social_marketing_root"
+        action="action_social_post"
+        sequence="30"/>
+
+    <menuitem
+        id="menu_marketing_calendar"
+        name="Marketing Calendar"
+        parent="menu_social_marketing_root"
+        action="action_marketing_calendar"
+        sequence="40"/>
+
+    <menuitem
+        id="menu_reporting"
+        name="Reporting"
+        parent="menu_social_marketing_root"
+        sequence="80"
+        groups="bls_social_marketing.group_social_marketing_manager"/>
+
+    <menuitem
+        id="menu_campaign_analysis"
+        name="Campaign Analysis"
+        parent="menu_reporting"
+        action="action_campaign_analysis"
+        sequence="10"
+        groups="bls_social_marketing.group_social_marketing_manager"/>
+
+    <menuitem
+        id="menu_post_analysis"
+        name="Post Analysis"
+        parent="menu_reporting"
+        action="action_post_analysis"
+        sequence="20"
+        groups="bls_social_marketing.group_social_marketing_manager"/>
+
+    <menuitem
+        id="menu_lead_revenue_analysis"
+        name="Lead / Revenue Analysis"
+        parent="menu_reporting"
+        action="action_lead_revenue_analysis"
+        sequence="30"
+        groups="bls_social_marketing.group_social_marketing_manager"/>
+
+    <menuitem
+        id="menu_configuration"
+        name="Configuration"
+        parent="menu_social_marketing_root"
+        sequence="90"
+        groups="bls_social_marketing.group_social_marketing_administrator"/>
+
+    <menuitem
+        id="menu_social_platforms"
+        name="Social Platforms"
+        parent="menu_configuration"
+        action="action_social_platform"
+        sequence="10"
+        groups="bls_social_marketing.group_social_marketing_administrator"/>
+
+    <menuitem
+        id="menu_social_accounts"
+        name="Social Accounts"
+        parent="menu_configuration"
+        action="action_social_account"
+        sequence="20"
+        groups="bls_social_marketing.group_social_marketing_administrator"/>
+
+    <menuitem
+        id="menu_content_types"
+        name="Content Types"
+        parent="menu_configuration"
+        action="action_content_type"
+        sequence="30"
+        groups="bls_social_marketing.group_social_marketing_administrator"/>
+</odoo>

@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bls_document_user,bls.document.user,model_bls_document,group_document_user,1,1,1,0
+access_bls_document_manager,bls.document.manager,model_bls_document,group_document_manager,1,1,1,1
+access_bls_document_admin,bls.document.admin,model_bls_document,group_document_admin,1,1,1,1
+
+access_bls_document_folder_user,bls.document.folder.user,model_bls_document_folder,group_document_user,1,0,0,0
+access_bls_document_folder_manager,bls.document.folder.manager,model_bls_document_folder,group_document_manager,1,1,1,1
+
+access_bls_document_type_user,bls.document.type.user,model_bls_document_type,group_document_user,1,0,0,0
+access_bls_document_type_manager,bls.document.type.manager,model_bls_document_type,group_document_manager,1,1,1,1
+
+access_bls_document_tag_user,bls.document.tag.user,model_bls_document_tag,group_document_user,1,0,0,0
+access_bls_document_tag_manager,bls.document.tag.manager,model_bls_document_tag,group_document_manager,1,1,1,1

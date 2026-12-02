@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_marketing_document_list" model="ir.ui.view">
+        <field name="name">bls.marketing.document.list</field>
+        <field name="model">bls.marketing.document</field>
+        <field name="arch" type="xml">
+            <list string="Documents">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="campaign_id"/>
+                <field name="post_id"/>
+                <field name="company_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="filename" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_marketing_document_form" model="ir.ui.view">
+        <field name="name">bls.marketing.document.form</field>
+        <field name="model">bls.marketing.document</field>
+        <field name="arch" type="xml">
+            <form string="Marketing Document">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Brief, design, agreement..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category"/>
+                            <field name="company_id"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </group>
+                        <group>
+                            <field name="campaign_id"/>
+                            <field name="post_id" domain="[('campaign_id', '=?', campaign_id), ('company_id', '=', company_id)]"/>
+                            <field name="datas" filename="filename"/>
+                            <field name="filename" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_marketing_document_search" model="ir.ui.view">
+        <field name="name">bls.marketing.document.search</field>
+        <field name="model">bls.marketing.document</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="campaign_id"/>
+                <field name="post_id"/>
+                <field name="company_id"/>
+                <filter string="Campaign Briefs" name="briefs" domain="[('category', '=', 'brief')]"/>
+                <filter string="Designs" name="designs" domain="[('category', '=', 'design')]"/>
+                <filter string="Agreements" name="agreements" domain="[('category', '=', 'agreement')]"/>
+                <separator/>
+                <filter string="Category" name="group_category" context="{'group_by': 'category'}"/>
+                <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                <filter string="Campaign" name="group_campaign" context="{'group_by': 'campaign_id'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>

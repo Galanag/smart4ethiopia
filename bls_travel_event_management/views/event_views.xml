@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bls_event_kanban" model="ir.ui.view">
+        <field name="name">bls.event.kanban</field>
+        <field name="model">bls.event</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status">
+                <field name="name"/>
+                <field name="event_name"/>
+                <field name="customer_id"/>
+                <field name="event_type_id"/>
+                <field name="event_date"/>
+                <field name="location"/>
+                <field name="status"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="event_name"/></strong>
+                            <div><field name="name"/></div>
+                            <div><field name="customer_id"/></div>
+                            <div><field name="event_type_id"/></div>
+                            <div><field name="event_date"/></div>
+                            <div><field name="location"/></div>
+                            <div class="mt8"><field name="status" widget="badge"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_bls_event_list" model="ir.ui.view">
+        <field name="name">bls.event.list</field>
+        <field name="model">bls.event</field>
+        <field name="arch" type="xml">
+            <list default_order="event_date desc">
+                <field name="name"/>
+                <field name="event_name"/>
+                <field name="company_id"/>
+                <field name="customer_id"/>
+                <field name="event_type_id"/>
+                <field name="event_date"/>
+                <field name="location"/>
+                <field name="responsible_id"/>
+                <field name="status" widget="badge"/>
+                <field name="payment_status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bls_event_form" model="ir.ui.view">
+        <field name="name">bls.event.form</field>
+        <field name="model">bls.event</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_quotation" string="Create Quotation"
+                            type="object" class="btn-primary"
+                            invisible="sale_order_id or status in ('cancelled', 'paid')"/>
+                    <button name="action_confirm" string="Confirm"
+                            type="object" class="btn-primary" invisible="status != 'quoted'"/>
+                    <button name="action_create_project" string="Create Project"
+                            type="object" class="btn-primary"
+                            invisible="project_id or status != 'confirmed'"/>
+                    <button name="action_start_promotion" string="Promotion"
+                            type="object" invisible="status not in ('planning',)"/>
+                    <button name="action_start_execution" string="Start Execution"
+                            type="object" class="btn-primary"
+                            invisible="status not in ('planning', 'promotion')"/>
+                    <button name="action_complete" string="Complete"
+                            type="object" invisible="status != 'execution'"/>
+                    <button name="action_mark_invoiced" string="Mark Invoiced"
+                            type="object" invisible="not invoice_count or status not in ('completed', 'invoiced')"/>
+                    <button name="action_mark_paid" string="Mark Paid"
+                            type="object" class="btn-primary" invisible="payment_status != 'paid' or status == 'paid'"/>
+                    <button name="action_cancel" string="Cancel"
+                            type="object" invisible="status in ('cancelled', 'paid')"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="inquiry,requirement,quoted,confirmed,planning,promotion,execution,completed,invoiced,paid,cancelled"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_crm" type="object" class="oe_stat_button"
+                                icon="fa-star" invisible="not crm_lead_id">
+                            <span class="o_stat_text">CRM Opportunity</span>
+                        </button>
+                        <button name="action_view_sale_order" type="object" class="oe_stat_button"
+                                icon="fa-shopping-cart" invisible="not sale_order_id">
+                            <span class="o_stat_text">Quotation / Sale</span>
+                        </button>
+                        <button name="action_view_project" type="object" class="oe_stat_button"
+                                icon="fa-folder-open" invisible="not project_id">
+                            <span class="o_stat_text">Project</span>
+                        </button>
+                        <button name="action_view_tasks" type="object" class="oe_stat_button"
+                                icon="fa-tasks" invisible="not project_id">
+                            <field name="task_count" widget="statinfo" string="Tasks"/>
+                        </button>
+                        <button name="action_view_schedule" type="object" class="oe_stat_button"
+                                icon="fa-list">
+                            <field name="schedule_count" widget="statinfo" string="Schedule"/>
+                        </button>
+                        <button name="action_view_calendar" type="object" class="oe_stat_button"
+                                icon="fa-calendar" invisible="not calendar_count">
+                            <field name="calendar_count" widget="statinfo" string="Calendar"/>
+                        </button>
+                        <button name="action_view_documents" type="object" class="oe_stat_button"
+                                icon="fa-file-text-o" invisible="not document_count">
+                            <field name="document_count" widget="statinfo" string="Documents"/>
+                        </button>
+                        <button name="action_view_invoices" type="object" class="oe_stat_button"
+                                icon="fa-money" invisible="not invoice_count">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1><field name="event_name"/></h1>
+                        <div class="text-muted"><field name="name"/></div>
+                    </div>
+
+                    <group>
+                        <group string="Event">
+                            <field name="company_id"/>
+                            <field name="customer_id"/>
+                            <field name="crm_lead_id"/>
+                            <field name="event_type_id"/>
+                            <field name="responsible_team_id"/>
+                            <field name="responsible_id"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="event_date"/>
+                            <field name="start_time" widget="float_time"/>
+                            <field name="end_time" widget="float_time"/>
+                            <field name="venue"/>
+                            <field name="location"/>
+                            <field name="payment_status"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Schedule">
+                            <field name="schedule_ids">
+                                <list editable="bottom" default_order="date,sequence">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="date"/>
+                                    <field name="start_time" widget="float_time"/>
+                                    <field name="end_time" widget="float_time"/>
+                                    <field name="activity"/>
+                                    <field name="location"/>
+                                    <field name="responsible_id"/>
+                                    <button name="action_create_calendar_event" type="object"
+                                            icon="fa-calendar" title="Create Calendar Event"
+                                            invisible="calendar_event_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Documents">
+                            <field name="document_ids"/>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bls_event_search" model="ir.ui.view">
+        <field name="name">bls.event.search</field>
+        <field name="model">bls.event</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="event_name"/>
+                <field name="customer_id"/>
+                <field name="event_type_id"/>
+                <field name="responsible_id"/>
+                <field name="company_id"/>
+                <filter name="upcoming" string="Upcoming" domain="[('event_date', '>=', context_today())]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('status', '=', 'confirmed')]"/>
+                <filter name="scheduled" string="Planning / Execution"
+                        domain="[('status', 'in', ('planning', 'promotion', 'execution'))]"/>
+                <filter name="completed" string="Completed" domain="[('status', '=', 'completed')]"/>
+                <filter name="cancelled" string="Cancelled" domain="[('status', '=', 'cancelled')]"/>
+                <group>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_type" string="Event Type" context="{'group_by': 'event_type_id'}"/>
+                    <filter name="group_responsible" string="Responsible" context="{'group_by': 'responsible_id'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_bls_event_calendar" model="ir.ui.view">
+        <field name="name">bls.event.calendar</field>
+        <field name="model">bls.event</field>
+        <field name="arch" type="xml">
+            <calendar string="Events" date_start="event_date" color="responsible_id">
+                <field name="event_name"/>
+                <field name="customer_id"/>
+                <field name="event_type_id"/>
+                <field name="responsible_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_bls_event_pivot" model="ir.ui.view">
+        <field name="name">bls.event.pivot</field>
+        <field name="model">bls.event</field>
+        <field name="arch" type="xml">
+            <pivot string="Event Analysis">
+                <field name="event_type_id" type="row"/>
+                <field name="status" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_bls_event_graph" model="ir.ui.view">
+        <field name="name">bls.event.graph</field>
+        <field name="model">bls.event</field>
+        <field name="arch" type="xml">
+            <graph string="Event Analysis" type="bar">
+                <field name="event_type_id"/>
+                <field name="status"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_bls_event" model="ir.actions.act_window">
+        <field name="name">Events</field>
+        <field name="res_model">bls.event</field>
+        <field name="view_mode">kanban,list,form,calendar,pivot,graph</field>
+        <field name="search_view_id" ref="view_bls_event_search"/>
+    </record>
+</odoo>

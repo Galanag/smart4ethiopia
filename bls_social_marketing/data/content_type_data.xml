@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="content_type_text" model="bls.social.content.type">
+        <field name="name">Text</field>
+        <field name="code">text</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="content_type_image" model="bls.social.content.type">
+        <field name="name">Image</field>
+        <field name="code">image</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="content_type_video" model="bls.social.content.type">
+        <field name="name">Video</field>
+        <field name="code">video</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="content_type_link" model="bls.social.content.type">
+        <field name="name">Link</field>
+        <field name="code">link</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="content_type_promotion" model="bls.social.content.type">
+        <field name="name">Promotion</field>
+        <field name="code">promotion</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="content_type_announcement" model="bls.social.content.type">
+        <field name="name">Announcement</field>
+        <field name="code">announcement</field>
+        <field name="sequence">60</field>
+    </record>
+</odoo>

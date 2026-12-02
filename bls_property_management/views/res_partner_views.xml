@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_property_form" model="ir.ui.view">
+        <field name="name">res.partner.property.form.inherit</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_properties_owned" type="object" class="oe_stat_button" icon="fa-building-o" invisible="not is_property_owner">
+                    <field name="property_owned_count" widget="statinfo" string="Owned"/>
+                </button>
+                <button name="action_view_properties_rented" type="object" class="oe_stat_button" icon="fa-home" invisible="not is_tenant">
+                    <field name="property_rented_count" widget="statinfo" string="Rented"/>
+                </button>
+                <button name="action_view_property_inquiries" type="object" class="oe_stat_button" icon="fa-bullhorn" invisible="not is_buyer and not is_tenant">
+                    <field name="property_inquiry_count" widget="statinfo" string="Inquiries"/>
+                </button>
+            </div>
+            <xpath expr="//notebook" position="inside">
+                <page string="Property">
+                    <group>
+                        <group>
+                            <field name="is_property_owner"/>
+                            <field name="is_seller"/>
+                        </group>
+                        <group>
+                            <field name="is_tenant"/>
+                            <field name="is_buyer"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

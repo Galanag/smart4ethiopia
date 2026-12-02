@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_section_form_bls_integration" model="ir.ui.view">
+        <field name="name">school360_academic.section.form.bls.integration</field>
+        <field name="model">school360_academic.section</field>
+        <field name="inherit_id" ref="school360_academic.view_school360_section_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_maintenance" type="object" class="oe_stat_button" icon="fa-wrench">
+                        <field name="maintenance_count" widget="statinfo" string="Maintenance"/>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//sheet/group" position="inside">
+                <group string="Facility">
+                    <field name="property_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_timetable_form_bls_integration" model="ir.ui.view">
+        <field name="name">school360_academic.timetable.form.bls.integration</field>
+        <field name="model">school360_academic.timetable</field>
+        <field name="inherit_id" ref="school360_academic.view_school360_timetable_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="inside">
+                <group string="Facility">
+                    <field name="property_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

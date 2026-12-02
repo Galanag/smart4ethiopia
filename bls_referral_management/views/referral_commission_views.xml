@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_commission_list" model="ir.ui.view">
+        <field name="name">bls.referral.commission.list</field>
+        <field name="model">bls.referral.commission</field>
+        <field name="arch" type="xml">
+            <list decoration-warning="status == 'pending'" decoration-success="status in ('eligible','approved','paid')" decoration-muted="status == 'cancelled'">
+                <field name="name"/>
+                <field name="referral_id"/>
+                <field name="referrer_id"/>
+                <field name="company_id"/>
+                <field name="referral_service_id"/>
+                <field name="invoice_id"/>
+                <field name="commission_rule_id"/>
+                <field name="customer_paid_amount"/>
+                <field name="commission_amount"/>
+                <field name="status" widget="badge"/>
+                <field name="eligible_date" optional="hide"/>
+                <field name="approved_date" optional="hide"/>
+                <field name="commission_payment_date" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_commission_kanban" model="ir.ui.view">
+        <field name="name">bls.referral.commission.kanban</field>
+        <field name="model">bls.referral.commission</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status">
+                <field name="name"/>
+                <field name="referrer_id"/>
+                <field name="referral_id"/>
+                <field name="commission_amount"/>
+                <field name="status"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <strong><field name="name"/></strong>
+                            <div><field name="referrer_id"/></div>
+                            <div class="text-muted"><field name="referral_id"/></div>
+                            <div class="mt8"><strong><field name="commission_amount"/></strong></div>
+                            <div class="mt8"><field name="status" widget="badge"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_commission_form" model="ir.ui.view">
+        <field name="name">bls.referral.commission.form</field>
+        <field name="model">bls.referral.commission</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="status != 'eligible'" groups="bls_referral_management.group_referral_manager"/>
+                    <button name="action_pay" string="Mark Paid" type="object" class="btn-primary" invisible="status != 'approved'" groups="bls_referral_management.group_referral_manager"/>
+                    <button name="action_cancel" string="Cancel" type="object" invisible="status in ('paid','cancelled')" groups="bls_referral_management.group_referral_manager"/>
+                    <button name="action_reset_to_eligible" string="Restore Eligible" type="object" invisible="status != 'cancelled'" groups="bls_referral_management.group_referral_manager"/>
+                    <field name="status" widget="statusbar" statusbar_visible="pending,eligible,approved,paid,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_referral" type="object" class="oe_stat_button" icon="fa-share-alt">
+                            <span class="o_stat_text">Referral</span>
+                        </button>
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not invoice_id">
+                            <span class="o_stat_text">Invoice</span>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Traceability">
+                            <field name="referral_id"/>
+                            <field name="referrer_id"/>
+                            <field name="company_id"/>
+                            <field name="referral_service_id"/>
+                            <field name="sale_order_id"/>
+                            <field name="invoice_id"/>
+                        </group>
+                        <group string="Commission">
+                            <field name="commission_rule_id"/>
+                            <field name="commission_type"/>
+                            <field name="commission_rate" invisible="commission_type != 'percentage'"/>
+                            <field name="fixed_amount" invisible="commission_type != 'fixed'"/>
+                            <field name="customer_paid_amount"/>
+                            <field name="commission_amount"/>
+                        </group>
+                    </group>
+                    <group string="Approval &amp; Payment">
+                        <group>
+                            <field name="eligible_date"/>
+                            <field name="approved_date"/>
+                            <field name="approved_by_id"/>
+                        </group>
+                        <group>
+                            <field name="commission_payment_date"/>
+                            <field name="payment_reference"/>
+                            <field name="payment_ids" widget="many2many_tags" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Notes"><field name="notes"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_commission_search" model="ir.ui.view">
+        <field name="name">bls.referral.commission.search</field>
+        <field name="model">bls.referral.commission</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="referrer_id"/>
+                <field name="company_id"/>
+                <field name="referral_service_id"/>
+                <field name="status"/>
+                <filter name="pending" string="Pending" domain="[('status','=','pending')]"/>
+                <filter name="eligible" string="Eligible" domain="[('status','=','eligible')]"/>
+                <filter name="approved" string="Approved" domain="[('status','=','approved')]"/>
+                <filter name="paid" string="Paid" domain="[('status','=','paid')]"/>
+                <filter name="unpaid" string="Unpaid" domain="[('status','in',('pending','eligible','approved'))]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_commission_pivot" model="ir.ui.view">
+        <field name="name">bls.referral.commission.pivot</field>
+        <field name="model">bls.referral.commission</field>
+        <field name="arch" type="xml">
+            <pivot string="Commission Analysis">
+                <field name="referrer_id" type="row"/>
+                <field name="referral_service_id" type="row"/>
+                <field name="status" type="col"/>
+                <field name="customer_paid_amount" type="measure"/>
+                <field name="commission_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_commission_graph" model="ir.ui.view">
+        <field name="name">bls.referral.commission.graph</field>
+        <field name="model">bls.referral.commission</field>
+        <field name="arch" type="xml">
+            <graph string="Commission Analysis" type="bar">
+                <field name="referral_service_id"/>
+                <field name="commission_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="action_commissions" model="ir.actions.act_window">
+        <field name="name">Commissions</field>
+        <field name="res_model">bls.referral.commission</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_commission_search"/>
+    </record>
+    <record id="action_commission_analysis" model="ir.actions.act_window">
+        <field name="name">Commission Analysis</field>
+        <field name="res_model">bls.referral.commission</field>
+        <field name="view_mode">pivot,graph,list</field>
+    </record>
+</odoo>

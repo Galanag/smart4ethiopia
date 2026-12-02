@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_school360_bls_root"
+              name="Campus &amp; Operations (BLS)"
+              parent="school360_base.school360_menu_root"
+              sequence="90"
+              groups="school360_base.group_school_administrator,school360_base.group_school_principal,school360_base.group_school_teacher,school360_base.group_school_hr_officer,school360_base.group_school_finance_officer"/>
+
+    <menuitem id="menu_school360_bls_documents"
+              name="Documents"
+              parent="menu_school360_bls_root"
+              action="bls_document_management.action_bls_document_all"
+              sequence="10"
+              groups="school360_base.group_school_administrator,school360_base.group_school_principal,school360_base.group_school_teacher,school360_base.group_school_hr_officer"/>
+
+    <menuitem id="menu_school360_bls_properties"
+              name="Facilities &amp; Properties"
+              parent="menu_school360_bls_root"
+              action="bls_property_management.action_bls_property"
+              sequence="20"
+              groups="school360_base.group_school_administrator,school360_base.group_school_principal,school360_base.group_school_teacher,school360_base.group_school_hr_officer,school360_base.group_school_finance_officer"/>
+
+    <menuitem id="menu_school360_bls_maintenance"
+              name="Maintenance"
+              parent="menu_school360_bls_root"
+              action="bls_property_management.action_bls_property_maintenance"
+              sequence="30"
+              groups="school360_base.group_school_administrator,school360_base.group_school_principal,school360_base.group_school_teacher,school360_base.group_school_hr_officer"/>
+
+    <menuitem id="menu_school360_bls_referrals"
+              name="Referrals"
+              parent="menu_school360_bls_root"
+              action="bls_referral_management.action_referrals"
+              sequence="40"
+              groups="school360_base.group_school_administrator,school360_base.group_school_principal,school360_base.group_school_finance_officer"/>
+
+    <menuitem id="menu_school360_bls_marketing"
+              name="Social Marketing"
+              parent="menu_school360_bls_root"
+              action="bls_social_marketing.action_marketing_campaign"
+              sequence="50"
+              groups="school360_base.group_school_administrator,school360_base.group_school_principal"/>
+
+    <menuitem id="menu_school360_bls_trips"
+              name="Trips &amp; Events"
+              parent="menu_school360_bls_root"
+              action="bls_travel_event_management.action_bls_event"
+              sequence="60"
+              groups="school360_base.group_school_administrator,school360_base.group_school_principal,school360_base.group_school_teacher,school360_base.group_school_hr_officer"/>
+</odoo>

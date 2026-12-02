@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_bls_event_type_list" model="ir.ui.view">
+        <field name="name">bls.event.type.list</field>
+        <field name="model">bls.event.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_bls_event_type_form" model="ir.ui.view">
+        <field name="name">bls.event.type.form</field>
+        <field name="model">bls.event.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="company_id"/>
+                        <field name="active"/>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_bls_event_type_search" model="ir.ui.view">
+        <field name="name">bls.event.type.search</field>
+        <field name="model">bls.event.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company_id"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <group>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_bls_event_type" model="ir.actions.act_window">
+        <field name="name">Event Types</field>
+        <field name="res_model">bls.event.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_bls_event_type_search"/>
+    </record>
+</odoo>

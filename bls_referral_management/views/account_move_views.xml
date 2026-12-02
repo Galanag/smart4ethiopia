@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_move_form_referral" model="ir.ui.view">
+        <field name="name">account.move.form.referral</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_referral" type="object" class="oe_stat_button" icon="fa-share-alt" invisible="not referral_id">
+                    <span class="o_stat_text">Referral</span>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='invoice_origin']" position="after">
+                <field name="referral_id" readonly="1" invisible="not referral_id"/>
+                <field name="referrer_id" readonly="1" invisible="not referrer_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
