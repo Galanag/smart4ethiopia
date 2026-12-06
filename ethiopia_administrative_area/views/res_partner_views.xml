@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_ethiopia_administrative_area" model="ir.ui.view">
+        <field name="name">res.partner.form.ethiopia.administrative.area</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="ETHIOPIAN ADMINISTRATIVE AREA" name="ethiopia_administrative_area">
+                    <group>
+                        <field name="country_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field name="region_id"
+                               domain="[('country_id', '=', country_id)]"
+                               context="{'default_country_id': country_id}"/>
+                        <field name="zone_id"
+                               domain="[('region_id', '=', region_id)]"
+                               context="{'default_region_id': region_id}"/>
+                    </group>
+                    <group>
+                        <field name="woreda_id"
+                               domain="[('zone_id', '=', zone_id)]"
+                               context="{'default_zone_id': zone_id}"/>
+                        <field name="kebele_id"
+                               domain="[('woreda_id', '=', woreda_id)]"
+                               context="{'default_woreda_id': woreda_id}"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

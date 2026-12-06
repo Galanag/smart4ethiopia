@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ethiopia_administrative_region_user,ethiopia.administrative.region user,model_ethiopia_administrative_region,base.group_user,1,1,1,1
+access_ethiopia_administrative_zone_user,ethiopia.administrative.zone user,model_ethiopia_administrative_zone,base.group_user,1,1,1,1
+access_ethiopia_administrative_woreda_user,ethiopia.administrative.woreda user,model_ethiopia_administrative_woreda,base.group_user,1,1,1,1
+access_ethiopia_administrative_kebele_user,ethiopia.administrative.kebele user,model_ethiopia_administrative_kebele,base.group_user,1,1,1,1
+access_ethiopia_administrative_import_wizard_system,ethiopia.administrative.area.import.wizard system,model_ethiopia_administrative_area_import_wizard,base.group_system,1,1,1,1

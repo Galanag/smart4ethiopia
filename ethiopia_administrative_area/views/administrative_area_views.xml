@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Regions -->
+    <record id="view_ethiopia_administrative_region_list" model="ir.ui.view">
+        <field name="name">ethiopia.administrative.region.list</field>
+        <field name="model">ethiopia.administrative.region</field>
+        <field name="arch" type="xml">
+            <list string="Regions">
+                <field name="name"/>
+                <field name="country_id"/>
+                <field name="source_code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ethiopia_administrative_region_form" model="ir.ui.view">
+        <field name="name">ethiopia.administrative.region.form</field>
+        <field name="model">ethiopia.administrative.region</field>
+        <field name="arch" type="xml">
+            <form string="Region">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="country_id"/>
+                        <field name="source_code" readonly="1"/>
+                        <field name="source_aliases" readonly="1" invisible="not source_aliases"/>
+                    </group>
+                    <field name="zone_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="source_code" optional="hide"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ethiopia_administrative_regions" model="ir.actions.act_window">
+        <field name="name">Regions</field>
+        <field name="res_model">ethiopia.administrative.region</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Zones -->
+    <record id="view_ethiopia_administrative_zone_list" model="ir.ui.view">
+        <field name="name">ethiopia.administrative.zone.list</field>
+        <field name="model">ethiopia.administrative.zone</field>
+        <field name="arch" type="xml">
+            <list string="Zones">
+                <field name="name"/>
+                <field name="region_id"/>
+                <field name="source_code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ethiopia_administrative_zone_form" model="ir.ui.view">
+        <field name="name">ethiopia.administrative.zone.form</field>
+        <field name="model">ethiopia.administrative.zone</field>
+        <field name="arch" type="xml">
+            <form string="Zone">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="region_id"/>
+                        <field name="source_code" readonly="1"/>
+                        <field name="source_aliases" readonly="1" invisible="not source_aliases"/>
+                    </group>
+                    <field name="woreda_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="source_code" optional="hide"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ethiopia_administrative_zones" model="ir.actions.act_window">
+        <field name="name">Zones</field>
+        <field name="res_model">ethiopia.administrative.zone</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Woredas -->
+    <record id="view_ethiopia_administrative_woreda_list" model="ir.ui.view">
+        <field name="name">ethiopia.administrative.woreda.list</field>
+        <field name="model">ethiopia.administrative.woreda</field>
+        <field name="arch" type="xml">
+            <list string="Woredas">
+                <field name="name"/>
+                <field name="zone_id"/>
+                <field name="source_code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ethiopia_administrative_woreda_form" model="ir.ui.view">
+        <field name="name">ethiopia.administrative.woreda.form</field>
+        <field name="model">ethiopia.administrative.woreda</field>
+        <field name="arch" type="xml">
+            <form string="Woreda">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="zone_id"/>
+                        <field name="source_code" readonly="1"/>
+                        <field name="source_aliases" readonly="1" invisible="not source_aliases"/>
+                    </group>
+                    <field name="kebele_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="source_code" optional="hide"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ethiopia_administrative_woredas" model="ir.actions.act_window">
+        <field name="name">Woredas</field>
+        <field name="res_model">ethiopia.administrative.woreda</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Kebeles -->
+    <record id="view_ethiopia_administrative_kebele_list" model="ir.ui.view">
+        <field name="name">ethiopia.administrative.kebele.list</field>
+        <field name="model">ethiopia.administrative.kebele</field>
+        <field name="arch" type="xml">
+            <list string="Kebeles">
+                <field name="name"/>
+                <field name="woreda_id"/>
+                <field name="source_code" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_ethiopia_administrative_kebele_form" model="ir.ui.view">
+        <field name="name">ethiopia.administrative.kebele.form</field>
+        <field name="model">ethiopia.administrative.kebele</field>
+        <field name="arch" type="xml">
+            <form string="Kebele">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="woreda_id"/>
+                        <field name="source_code" readonly="1"/>
+                        <field name="source_aliases" readonly="1" invisible="not source_aliases"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_ethiopia_administrative_kebeles" model="ir.actions.act_window">
+        <field name="name">Kebeles</field>
+        <field name="res_model">ethiopia.administrative.kebele</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_ethiopia_administrative_area_root"
+              name="Ethiopian Administrative Areas"
+              sequence="65"
+              groups="base.group_user"/>
+    <menuitem id="menu_ethiopia_administrative_regions"
+              name="Regions"
+              parent="menu_ethiopia_administrative_area_root"
+              action="action_ethiopia_administrative_regions"
+              sequence="10"/>
+    <menuitem id="menu_ethiopia_administrative_zones"
+              name="Zones"
+              parent="menu_ethiopia_administrative_area_root"
+              action="action_ethiopia_administrative_zones"
+              sequence="20"/>
+    <menuitem id="menu_ethiopia_administrative_woredas"
+              name="Woredas"
+              parent="menu_ethiopia_administrative_area_root"
+              action="action_ethiopia_administrative_woredas"
+              sequence="30"/>
+    <menuitem id="menu_ethiopia_administrative_kebeles"
+              name="Kebeles"
+              parent="menu_ethiopia_administrative_area_root"
+              action="action_ethiopia_administrative_kebeles"
+              sequence="40"/>
+    <menuitem id="menu_ethiopia_administrative_area_import"
+              name="Import / Reload CSV"
+              parent="menu_ethiopia_administrative_area_root"
+              action="action_ethiopia_administrative_area_import_wizard"
+              sequence="90"
+              groups="base.group_system"/>
+</odoo>
